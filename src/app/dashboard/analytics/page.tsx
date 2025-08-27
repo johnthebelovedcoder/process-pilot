@@ -1,301 +1,323 @@
 'use client'
 
 import { useState } from 'react'
-import { 
-  TrendingUp, 
-  Clock, 
-  Zap, 
-  AlertTriangle,
-  CheckCircle,
-  Users,
-  Calendar,
-  Target,
-  BarChart3,
-  PieChart,
-  Activity
-} from 'lucide-react'
-import { mockProcesses, mockDepartments } from '@/lib/mock-data'
+import { BarChart3, TrendingUp, TrendingDown, Clock, Zap, AlertTriangle, CheckCircle, Activity, Filter, Calendar, Download, RefreshCw, ArrowUpRight, ArrowDownRight } from 'lucide-react'
 
 export default function AnalyticsPage() {
   const [timeRange, setTimeRange] = useState('30d')
-  
-  const totalProcesses = mockProcesses.length
-  const automatedProcesses = mockProcesses.filter(p => p.status === 'automated').length
-  const optimizedProcesses = mockProcesses.filter(p => p.status === 'optimized').length
-  const discoveredProcesses = mockProcesses.filter(p => p.status === 'discovered').length
-  
-  const averageEfficiency = Math.round(
-    mockProcesses.reduce((sum, p) => sum + p.efficiency, 0) / mockProcesses.length
-  )
-  
-  const totalPotentialSavings = mockProcesses.reduce((sum, p) => sum + p.potentialSavings, 0)
-  
-  const bottleneckProcesses = mockProcesses.filter(p => 
-    p.steps.some(step => step.isBottleneck)
-  ).length
+  const [selectedProcess, setSelectedProcess] = useState('all')
 
-  const complianceData = [
-    { status: 'Compliant', count: mockProcesses.filter(p => p.compliance === 'compliant').length },
-    { status: 'Review Needed', count: mockProcesses.filter(p => p.compliance === 'review_needed').length },
-    { status: 'Non-Compliant', count: mockProcesses.filter(p => p.compliance === 'non_compliant').length },
+  const processMetrics = [
+    {
+      name: 'Invoice Processing',
+      avgTime: '2.3 hours',
+      efficiency: 87.5,
+      bottlenecks: 2,
+      trend: 'up',
+      change: '+12%',
+      volume: 450,
+      errorRate: 2.1
+    },
+    {
+      name: 'Employee Onboarding',
+      avgTime: '3.8 days',
+      efficiency: 92.1,
+      bottlenecks: 1,
+      trend: 'up',
+      change: '+8%',
+      volume: 28,
+      errorRate: 1.3
+    },
+    {
+      name: 'Customer Support Ticket',
+      avgTime: '4.2 hours',
+      efficiency: 78.3,
+      bottlenecks: 4,
+      trend: 'down',
+      change: '-5%',
+      volume: 1240,
+      errorRate: 5.7
+    },
+    {
+      name: 'Purchase Order Approval',
+      avgTime: '1.5 days',
+      efficiency: 94.8,
+      bottlenecks: 0,
+      trend: 'up',
+      change: '+15%',
+      volume: 185,
+      errorRate: 0.8
+    },
+    {
+      name: 'Expense Reporting',
+      avgTime: '45 minutes',
+      efficiency: 89.2,
+      bottlenecks: 1,
+      trend: 'up',
+      change: '+6%',
+      volume: 320,
+      errorRate: 3.2
+    }
   ]
 
-  const statusData = [
-    { status: 'Automated', count: automatedProcesses, color: 'bg-purple-500' },
-    { status: 'Optimized', count: optimizedProcesses, color: 'bg-green-500' },
-    { status: 'Documented', count: mockProcesses.filter(p => p.status === 'documented').length, color: 'bg-blue-500' },
-    { status: 'Discovered', count: discoveredProcesses, color: 'bg-yellow-500' },
+  const performanceTrends = [
+    { month: 'Jan', efficiency: 82, volume: 1850 },
+    { month: 'Feb', efficiency: 85, volume: 1920 },
+    { month: 'Mar', efficiency: 87, volume: 2100 },
+    { month: 'Apr', efficiency: 89, volume: 2280 },
+    { month: 'May', efficiency: 88, volume: 2150 },
+    { month: 'Jun', efficiency: 91, volume: 2350 }
   ]
 
-  const topBottlenecks = mockProcesses
-    .filter(p => p.steps.some(s => s.isBottleneck))
-    .sort((a, b) => b.potentialSavings - a.potentialSavings)
-    .slice(0, 5)
-
-  const efficiencyTrends = [
-    { month: 'Jan', efficiency: 72 },
-    { month: 'Feb', efficiency: 75 },
-    { month: 'Mar', efficiency: 78 },
-    { month: 'Apr', efficiency: 82 },
-    { month: 'May', efficiency: 85 },
-    { month: 'Jun', efficiency: 87 },
-    { month: 'Jul', efficiency: averageEfficiency },
+  const bottleneckAnalysis = [
+    {
+      process: 'Customer Support Ticket',
+      bottleneck: 'Manual ticket assignment',
+      impact: 'High',
+      avgDelay: '2.1 hours',
+      frequency: 85
+    },
+    {
+      process: 'Invoice Processing',
+      bottleneck: 'Approval workflow delays',
+      impact: 'Medium',
+      avgDelay: '45 minutes',
+      frequency: 42
+    },
+    {
+      process: 'Employee Onboarding',
+      bottleneck: 'Document verification',
+      impact: 'Low',
+      avgDelay: '1.2 days',
+      frequency: 18
+    }
   ]
+
+  const getTrendIcon = (trend) => {
+    return trend === 'up' ? (
+      <ArrowUpRight className="h-4 w-4 text-green-600" />
+    ) : (
+      <ArrowDownRight className="h-4 w-4 text-red-600" />
+    )
+  }
+
+  const getEfficiencyColor = (efficiency) => {
+    if (efficiency >= 90) return 'text-green-600 bg-green-100'
+    if (efficiency >= 80) return 'text-yellow-600 bg-yellow-100'
+    return 'text-red-600 bg-red-100'
+  }
+
+  const getImpactColor = (impact) => {
+    switch (impact) {
+      case 'High': return 'text-red-600 bg-red-100'
+      case 'Medium': return 'text-yellow-600 bg-yellow-100'
+      case 'Low': return 'text-green-600 bg-green-100'
+      default: return 'text-gray-600 bg-gray-100'
+    }
+  }
 
   return (
-    <div>
-      <div className="mb-8">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold mb-2">Analytics & Insights</h1>
-            <p className="text-muted-foreground">
-              Comprehensive analysis of your business process performance and optimization opportunities
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <a 
-              href="/dashboard/metrics"
-              className="flex items-center gap-2 px-4 py-2 border border-input rounded-md hover:bg-accent"
-            >
-              <Target size={16} />
-              Custom Metrics
-            </a>
-            <a 
-              href="/dashboard/reports"
-              className="flex items-center gap-2 px-4 py-2 border border-input rounded-md hover:bg-accent"
-            >
-              <BarChart3 size={16} />
-              Reports
-            </a>
-            <select
-              value={timeRange}
-              onChange={(e) => setTimeRange(e.target.value)}
-              className="px-4 py-2 bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
-            >
-              <option value="7d">Last 7 days</option>
-              <option value="30d">Last 30 days</option>
-              <option value="90d">Last 90 days</option>
-              <option value="1y">Last year</option>
-            </select>
-          </div>
+    <div className="p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground">Process Analytics</h1>
+          <p className="text-muted-foreground mt-2">Operational insights and performance metrics for your processes</p>
+        </div>
+        <div className="flex items-center space-x-3">
+          <select 
+            value={timeRange}
+            onChange={(e) => setTimeRange(e.target.value)}
+            className="px-3 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground"
+          >
+            <option value="7d">Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="12m">Last 12 months</option>
+          </select>
+          <button className="p-2 hover:bg-accent/50 rounded-lg border border-input">
+            <RefreshCw className="h-4 w-4 text-muted-foreground" />
+          </button>
+          <button className="bg-foreground hover:bg-foreground/80 text-background px-4 py-2 rounded-lg flex items-center space-x-2">
+            <Download className="h-4 w-4" />
+            <span>Export</span>
+          </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div className="bg-card p-6 rounded-lg border border-border">
+      {/* Key Performance Indicators */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="bg-card border border-border p-6 rounded-lg">
           <div className="flex items-center justify-between mb-4">
-            <Activity className="text-primary" size={24} />
-            <TrendingUp className="text-green-600" size={16} />
-          </div>
-          <p className="text-2xl font-bold mb-1">{averageEfficiency}%</p>
-          <p className="text-sm text-muted-foreground">Average Efficiency</p>
-          <p className="text-xs text-green-600 mt-1">+3.2% from last month</p>
-        </div>
-
-        <div className="bg-card p-6 rounded-lg border border-border">
-          <div className="flex items-center justify-between mb-4">
-            <Clock className="text-primary" size={24} />
-            <Target className="text-blue-600" size={16} />
-          </div>
-          <p className="text-2xl font-bold mb-1">{totalPotentialSavings}h</p>
-          <p className="text-sm text-muted-foreground">Monthly Savings Potential</p>
-          <p className="text-xs text-blue-600 mt-1">Across {totalProcesses} processes</p>
-        </div>
-
-        <div className="bg-card p-6 rounded-lg border border-border">
-          <div className="flex items-center justify-between mb-4">
-            <Zap className="text-primary" size={24} />
-            <span className="text-sm text-purple-600 font-medium">{Math.round((automatedProcesses / totalProcesses) * 100)}%</span>
-          </div>
-          <p className="text-2xl font-bold mb-1">{automatedProcesses}</p>
-          <p className="text-sm text-muted-foreground">Automated Processes</p>
-          <p className="text-xs text-purple-600 mt-1">+2 this month</p>
-        </div>
-
-        <div className="bg-card p-6 rounded-lg border border-border">
-          <div className="flex items-center justify-between mb-4">
-            <AlertTriangle className="text-primary" size={24} />
-            <span className="text-sm text-red-600 font-medium">High</span>
-          </div>
-          <p className="text-2xl font-bold mb-1">{bottleneckProcesses}</p>
-          <p className="text-sm text-muted-foreground">Processes with Bottlenecks</p>
-          <p className="text-xs text-red-600 mt-1">Needs attention</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        <div className="lg:col-span-2 bg-card p-6 rounded-lg border border-border">
-          <h2 className="text-xl font-semibold mb-4">Efficiency Trends</h2>
-          <div className="h-64">
-            <div className="flex items-end justify-between h-48 px-4">
-              {efficiencyTrends.map((data) => (
-                <div key={data.month} className="flex flex-col items-center">
-                  <div 
-                    className="bg-primary rounded-t-md w-8 mb-2"
-                    style={{ height: `${(data.efficiency / 100) * 160}px` }}
-                  />
-                  <span className="text-xs text-muted-foreground">{data.month}</span>
-                </div>
-              ))}
+            <div className="bg-muted p-3 rounded-lg">
+              <Activity className="h-6 w-6 text-foreground" />
             </div>
-            <div className="flex justify-between text-xs text-muted-foreground mt-2">
-              <span>0%</span>
-              <span>50%</span>
-              <span>100%</span>
+            <div className="text-right">
+              <p className="text-muted-foreground">Active Processes</p>
+              <p className="text-2xl font-bold text-foreground">23</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-card p-6 rounded-lg border border-border">
-          <h2 className="text-xl font-semibold mb-4">Process Status Distribution</h2>
-          <div className="space-y-3">
-            {statusData.map((item) => (
-              <div key={item.status}>
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm">{item.status}</span>
-                  <span className="text-sm font-medium">{item.count}</span>
-                </div>
-                <div className="w-full bg-secondary rounded-full h-2">
-                  <div
-                    className={`h-2 rounded-full ${item.color}`}
-                    style={{ width: `${(item.count / totalProcesses) * 100}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+        <div className="bg-card border border-border p-6 rounded-lg">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-muted p-3 rounded-lg">
+              <TrendingUp className="h-6 w-6 text-foreground" />
+            </div>
+            <div className="text-right">
+              <p className="text-muted-foreground">Avg Efficiency</p>
+              <p className="text-2xl font-bold text-foreground">89.2%</p>
+            </div>
+          </div>
+          <div className="flex items-center text-green-600">
+            <ArrowUpRight className="h-4 w-4 mr-1" />
+            <span className="text-sm">+7.3% vs last month</span>
+          </div>
+        </div>
+
+        <div className="bg-card border border-border p-6 rounded-lg">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-muted p-3 rounded-lg">
+              <Clock className="h-6 w-6 text-foreground" />
+            </div>
+            <div className="text-right">
+              <p className="text-muted-foreground">Avg Processing Time</p>
+              <p className="text-2xl font-bold text-foreground">2.4h</p>
+            </div>
+          </div>
+          <div className="flex items-center text-green-600">
+            <ArrowDownRight className="h-4 w-4 mr-1" />
+            <span className="text-sm">-18min vs last month</span>
+          </div>
+        </div>
+
+        <div className="bg-card border border-border p-6 rounded-lg">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-muted p-3 rounded-lg">
+              <AlertTriangle className="h-6 w-6 text-foreground" />
+            </div>
+            <div className="text-right">
+              <p className="text-muted-foreground">Bottlenecks</p>
+              <p className="text-2xl font-bold text-foreground">8</p>
+            </div>
+          </div>
+          <div className="flex items-center text-red-600">
+            <ArrowUpRight className="h-4 w-4 mr-1" />
+            <span className="text-sm">+2 vs last month</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <div className="bg-card p-6 rounded-lg border border-border">
-          <h2 className="text-xl font-semibold mb-4">Department Performance</h2>
-          <div className="space-y-4">
-            {mockDepartments.map((dept) => (
-              <div key={dept.id}>
-                <div className="flex justify-between items-center mb-2">
-                  <div>
-                    <p className="font-medium">{dept.name}</p>
-                    <p className="text-sm text-muted-foreground">{dept.processCount} processes</p>
-                  </div>
-                  <span className="text-lg font-bold">{dept.efficiency}%</span>
-                </div>
-                <div className="w-full bg-secondary rounded-full h-2">
-                  <div
-                    className={`h-2 rounded-full ${
-                      dept.efficiency >= 90 ? 'bg-green-600' :
-                      dept.efficiency >= 80 ? 'bg-blue-600' :
-                      dept.efficiency >= 70 ? 'bg-yellow-600' :
-                      'bg-red-600'
-                    }`}
-                    style={{ width: `${dept.efficiency}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+      {/* Process Performance Table */}
+      <div className="bg-card rounded-lg shadow-sm border border-border">
+        <div className="p-6 border-b border-border">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-semibold text-foreground">Process Performance</h2>
+            <div className="flex items-center space-x-2">
+              <select 
+                value={selectedProcess}
+                onChange={(e) => setSelectedProcess(e.target.value)}
+                className="px-3 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground"
+              >
+                <option value="all">All Processes</option>
+                <option value="invoice">Invoice Processing</option>
+                <option value="onboarding">Employee Onboarding</option>
+                <option value="support">Customer Support</option>
+              </select>
+              <button className="p-2 hover:bg-accent/50 rounded-lg">
+                <Filter className="h-4 w-4 text-muted-foreground" />
+              </button>
+            </div>
           </div>
         </div>
-
-        <div className="bg-card p-6 rounded-lg border border-border">
-          <h2 className="text-xl font-semibold mb-4">Compliance Overview</h2>
-          <div className="space-y-4">
-            {complianceData.map((item) => (
-              <div key={item.status} className="flex items-center justify-between p-3 bg-background rounded-lg">
-                <div className="flex items-center gap-3">
-                  {item.status === 'Compliant' && <CheckCircle className="text-green-600" size={20} />}
-                  {item.status === 'Review Needed' && <AlertTriangle className="text-yellow-600" size={20} />}
-                  {item.status === 'Non-Compliant' && <AlertTriangle className="text-red-600" size={20} />}
-                  <span className="font-medium">{item.status}</span>
-                </div>
-                <div className="text-right">
-                  <p className="text-xl font-bold">{item.count}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {Math.round((item.count / totalProcesses) * 100)}%
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-card p-6 rounded-lg border border-border">
-        <h2 className="text-xl font-semibold mb-4">Top Process Bottlenecks</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="text-left p-3 font-medium">Process Name</th>
-                <th className="text-left p-3 font-medium">Department</th>
-                <th className="text-left p-3 font-medium">Current Efficiency</th>
-                <th className="text-left p-3 font-medium">Potential Savings</th>
-                <th className="text-left p-3 font-medium">Automation Potential</th>
-                <th className="text-left p-3 font-medium">Priority</th>
-              </tr>
-            </thead>
-            <tbody>
-              {topBottlenecks.map((process) => (
-                <tr key={process.id} className="border-b border-border hover:bg-accent/50">
-                  <td className="p-3">
-                    <div>
-                      <p className="font-medium">{process.name}</p>
-                      <p className="text-sm text-muted-foreground">{process.frequency}</p>
-                    </div>
-                  </td>
-                  <td className="p-3">{process.department}</td>
-                  <td className="p-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-12 bg-secondary rounded-full h-2">
-                        <div
-                          className={`h-2 rounded-full ${
-                            process.efficiency >= 80 ? 'bg-green-600' :
-                            process.efficiency >= 60 ? 'bg-yellow-600' :
-                            'bg-red-600'
-                          }`}
-                          style={{ width: `${process.efficiency}%` }}
-                        />
-                      </div>
-                      <span className="text-sm">{process.efficiency}%</span>
-                    </div>
-                  </td>
-                  <td className="p-3">
-                    <span className="font-medium">{process.potentialSavings}h</span>
-                    <span className="text-sm text-muted-foreground">/month</span>
-                  </td>
-                  <td className="p-3">{process.automationPotential}%</td>
-                  <td className="p-3">
-                    <span className={`px-2 py-1 text-xs rounded-full ${
-                      process.priority === 'high' ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' :
-                      process.priority === 'medium' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
-                      'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
-                    }`}>
-                      {process.priority}
-                    </span>
-                  </td>
+        
+        <div className="p-6">
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-muted/50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Process</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Avg Time</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Efficiency</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Volume</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Error Rate</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Bottlenecks</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Trend</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="bg-card divide-y divide-border">
+                {processMetrics.map((process, index) => (
+                  <tr key={index} className="hover:bg-accent/50">
+                    <td className="px-6 py-4 whitespace-nowrap font-medium text-foreground">
+                      {process.name}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-muted-foreground">
+                      {process.avgTime}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getEfficiencyColor(process.efficiency)}`}>
+                        {process.efficiency}%
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-muted-foreground">
+                      {process.volume.toLocaleString()}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-muted-foreground">
+                      {process.errorRate}%
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-1">
+                        <span className="text-foreground font-medium">{process.bottlenecks}</span>
+                        {process.bottlenecks > 0 && <AlertTriangle className="h-4 w-4 text-yellow-600" />}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-1">
+                        {getTrendIcon(process.trend)}
+                        <span className={`text-sm font-semibold ${process.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                          {process.change}
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottleneck Analysis */}
+      <div className="bg-card rounded-lg shadow-sm border border-border">
+        <div className="p-6 border-b border-border">
+          <h2 className="text-xl font-semibold text-foreground">Bottleneck Analysis</h2>
+        </div>
+        
+        <div className="p-6">
+          <div className="space-y-4">
+            {bottleneckAnalysis.map((item, index) => (
+              <div key={index} className="p-4 border border-border rounded-lg hover:bg-accent/50 transition-colors">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 className="font-semibold text-foreground">{item.process}</h3>
+                    <p className="text-sm text-muted-foreground">{item.bottleneck}</p>
+                  </div>
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${getImpactColor(item.impact)}`}>
+                    {item.impact} Impact
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <p className="text-muted-foreground">Average Delay</p>
+                    <p className="font-medium text-foreground">{item.avgDelay}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground">Frequency</p>
+                    <p className="font-medium text-foreground">{item.frequency}% of cases</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
