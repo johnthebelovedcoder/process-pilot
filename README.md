@@ -1,6 +1,6 @@
-# Next.js Dashboard Boilerplate
+# ProcessPilot Dashboard
 
-A modern, well-structured dashboard boilerplate built with Next.js 15, TypeScript, and Tailwind CSS.
+A modern, AI-powered process discovery and optimization platform built with Next.js 15, TypeScript, and Tailwind CSS.
 
 ## Features
 
@@ -10,17 +10,24 @@ A modern, well-structured dashboard boilerplate built with Next.js 15, TypeScrip
 - 🎯 ESLint & Prettier configured
 - 📱 Responsive design
 - 🔐 Authentication structure ready
-- 📊 Sample dashboard pages
+- 📊 Comprehensive dashboard pages
 - 🎨 Customizable theme with CSS variables
 - 🧩 Reusable UI components
+- 🤖 AI-powered process discovery
+- 📈 Real-time monitoring and analytics
+- 🛡️ Compliance management
+- 🚀 Process optimization recommendations
+- 🔄 Integration hub with external systems
+- 📋 Template library for standardized processes
+- 📑 Automated report generation
 
 ## Project Structure
 
 ```
-dashboard-boilerplate/
+process-pilot/
 ├── src/
 │   ├── app/                  # Next.js app router pages
-│   │   ├── dashboard/        # Dashboard pages
+│   │   ├── dashboard/        # Main dashboard with multiple subpages
 │   │   ├── login/           # Authentication pages
 │   │   ├── globals.css      # Global styles
 │   │   ├── layout.tsx       # Root layout
@@ -67,44 +74,53 @@ npm run dev
 - `npm run lint` - Run ESLint
 - `npm run format` - Format code with Prettier
 
-## Pages
+## Dashboard Pages
 
-- `/` - Redirects to dashboard
-- `/login` - Login page
-- `/dashboard` - Main dashboard with statistics
-- `/dashboard/analytics` - Analytics page
-- `/dashboard/users` - User management
-- `/dashboard/products` - Products placeholder
-- `/dashboard/reports` - Reports placeholder
-- `/dashboard/settings` - Application settings
+- `/dashboard` - Main overview dashboard
+- `/dashboard/compliance` - Compliance management and audit tracking
+- `/dashboard/monitoring` - Real-time system and process monitoring
+- `/dashboard/optimization` - Process optimization recommendations
+- `/dashboard/executive` - Executive-level business insights
+- `/dashboard/discovery` - AI-powered process discovery
+- `/dashboard/reports` - Report generation and analytics
+- `/dashboard/templates` - Process template library
+- `/dashboard/integrations` - External system integrations
+
+## UI Improvements
+
+See `UI_IMPROVEMENTS_SUMMARY.md` for a detailed summary of all UI enhancements made to improve user experience and align with PRD requirements.
 
 ## Customization
 
 ### Theme
 
-The theme can be customized by modifying the CSS variables in `src/app/globals.css`. The boilerplate includes both light and dark theme variables.
+The theme can be customized by modifying the CSS variables in `src/app/globals.css`. The platform includes both light and dark theme variables.
 
 ### Layout
 
 The dashboard layout consists of:
-- **Sidebar**: Collapsible navigation menu
-- **Header**: Search bar and user profile
-- **Main Content**: Page-specific content
+- **Sidebar**: Collapsible navigation menu with grouped sections
+- **Header**: Search bar, notifications, and user profile
+- **Main Content**: Page-specific content with responsive grid layouts
 
 ### Components
 
 Reusable components are located in `src/components/ui/`:
 - `Button` - Customizable button component
 - `Card` - Card container with header and content sections
+- `Chart` - Data visualization components
+- `Table` - Data table with sorting and filtering capabilities
 
 ## Next Steps
 
 1. **Authentication**: Implement real authentication logic in `src/contexts/AuthContext.tsx`
 2. **API Integration**: Add your API calls in `src/services/`
 3. **State Management**: Consider adding Redux or Zustand for complex state
-4. **Charts**: Integrate a charting library (Chart.js, Recharts, etc.)
+4. **Advanced Analytics**: Integrate specialized charting libraries
 5. **Forms**: Add form validation with react-hook-form or similar
 6. **Testing**: Set up Jest and React Testing Library
+7. **AI Engine**: Connect to actual AI processing backend
+8. **Integration Hub**: Connect to live external system APIs
 
 ## License
 

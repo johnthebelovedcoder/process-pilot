@@ -720,7 +720,7 @@ export default function ProcessDiscoveryPage() {
         <div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             {dataSourceIntegrations.map((source) => (
-              <div key={source.id} className="bg-card p-6 rounded-lg border border-border">
+              <div key={source.id} className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-all hover:border-primary/20">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <div className="text-2xl">{source.icon}</div>
@@ -729,13 +729,10 @@ export default function ProcessDiscoveryPage() {
                       <p className="text-sm text-muted-foreground">{source.type}</p>
                     </div>
                   </div>
-                  <div className={`w-3 h-3 rounded-full ${
-                    source.status === 'connected' ? 'bg-green-500' :
-                    source.status === 'setup_required' ? 'bg-yellow-500' : 'bg-red-500'
-                  }`} />
+                  <div className={`w-3 h-3 rounded-full ${getSourceStatusColor(source.status)}`} />
                 </div>
 
-                <div className="space-y-2 mb-4">
+                <div className="space-y-3 mb-4">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Auth Type</span>
                     <span className="font-medium">{source.authType}</span>
@@ -765,26 +762,38 @@ export default function ProcessDiscoveryPage() {
                 <div className="flex gap-2">
                   {source.status === 'connected' ? (
                     <>
-                      <button className="flex-1 px-3 py-2 border border-input rounded-md hover:bg-accent text-sm">
+                      <button className="flex-1 px-3 py-2 border border-input rounded-md hover:bg-accent text-sm transition-colors">
                         Configure
                       </button>
-                      <button className="flex-1 px-3 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 text-sm">
+                      <button className="flex-1 px-3 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 text-sm transition-colors">
                         <RefreshCw size={14} className="inline mr-1" />
                         Sync
                       </button>
                     </>
                   ) : (
-                    <button className="w-full px-3 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 text-sm">
+                    <button 
+                      className="w-full px-3 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 text-sm transition-colors"
+                      onClick={() => setShowSetupModal(true)}
+                    >
                       Setup Integration
                     </button>
                   )}
                 </div>
+                
+                {source.status === 'connected' && (
+                  <div className="mt-3 pt-3 border-t border-border text-xs text-muted-foreground">
+                    Last sync: {source.lastSync}
+                  </div>
+                )}
               </div>
             ))}
           </div>
 
           <div className="text-center">
-            <button className="flex items-center gap-2 px-6 py-3 border-2 border-dashed border-border rounded-lg hover:border-primary/50 mx-auto">
+            <button 
+              className="flex items-center gap-2 px-6 py-3 border-2 border-dashed border-border rounded-lg hover:border-primary/50 mx-auto transition-colors"
+              onClick={() => setShowAddIntegrationModal(true)}
+            >
               <Plus size={20} />
               Add New Integration
               <span className="text-sm text-muted-foreground ml-2">(50+ available)</span>
@@ -797,52 +806,84 @@ export default function ProcessDiscoveryPage() {
       {activeTab === 'ai-engine' && (
         <div className="space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-card p-6 rounded-lg border border-border">
+            <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
               <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <Brain className="text-primary" size={20} />
                 Natural Language Processing
               </h3>
-              <div className="space-y-3">
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">Process Step Extraction</span>
-                  <span className="text-sm font-medium text-green-600">{aiProcessEngine.nlp_accuracy}%</span>
+              <div className="space-y-4">
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-muted-foreground">Process Step Extraction</span>
+                    <span className="text-sm font-medium text-green-600">{aiProcessEngine.nlp_accuracy}%</span>
+                  </div>
+                  <div className="w-full bg-secondary rounded-full h-2">
+                    <div
+                      className="bg-green-500 h-2 rounded-full"
+                      style={{ width: `${aiProcessEngine.nlp_accuracy}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">Entity Recognition</span>
-                  <span className="text-sm font-medium text-green-600">{aiProcessEngine.entity_recognition}%</span>
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-muted-foreground">Entity Recognition</span>
+                    <span className="font-medium text-green-600">{aiProcessEngine.entity_recognition}%</span>
+                  </div>
+                  <div className="w-full bg-secondary rounded-full h-2">
+                    <div
+                      className="bg-green-500 h-2 rounded-full"
+                      style={{ width: `${aiProcessEngine.entity_recognition}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">Processing Latency</span>
-                  <span className="text-sm font-medium">{aiProcessEngine.processing_latency}</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Processing Latency</span>
+                  <span className="font-medium">{aiProcessEngine.processing_latency}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">Industries Supported</span>
-                  <span className="text-sm font-medium">{aiProcessEngine.industries_supported}</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Industries Supported</span>
+                  <span className="font-medium">{aiProcessEngine.industries_supported}</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-card p-6 rounded-lg border border-border">
+            <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
               <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <GitBranch className="text-primary" size={20} />
                 Pattern Recognition
               </h3>
-              <div className="space-y-3">
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">Pattern Identification</span>
-                  <span className="text-sm font-medium text-green-600">{aiProcessEngine.pattern_recognition}%</span>
+              <div className="space-y-4">
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-muted-foreground">Pattern Identification</span>
+                    <span className="font-medium text-green-600">{aiProcessEngine.pattern_recognition}%</span>
+                  </div>
+                  <div className="w-full bg-secondary rounded-full h-2">
+                    <div
+                      className="bg-green-500 h-2 rounded-full"
+                      style={{ width: `${aiProcessEngine.pattern_recognition}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">Variation Detection</span>
-                  <span className="text-sm font-medium text-green-600">{aiProcessEngine.process_variations_detected}%</span>
+                <div>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-muted-foreground">Variation Detection</span>
+                    <span className="font-medium text-green-600">{aiProcessEngine.process_variations_detected}%</span>
+                  </div>
+                  <div className="w-full bg-secondary rounded-full h-2">
+                    <div
+                      className="bg-green-500 h-2 rounded-full"
+                      style={{ width: `${aiProcessEngine.process_variations_detected}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">Learning Improvement</span>
-                  <span className="text-sm font-medium text-blue-600">{aiProcessEngine.learning_improvement}</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Learning Improvement</span>
+                  <span className="font-medium text-blue-600">{aiProcessEngine.learning_improvement}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-sm text-muted-foreground">BPMN Support</span>
-                  <span className="text-sm font-medium text-green-600">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">BPMN Support</span>
+                  <span className="font-medium text-green-600">
                     {aiProcessEngine.bpmn_support ? 'Enabled' : 'Disabled'}
                   </span>
                 </div>
@@ -850,39 +891,52 @@ export default function ProcessDiscoveryPage() {
             </div>
           </div>
 
-          <div className="bg-card p-6 rounded-lg border border-border">
+          <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <FlowChart className="text-primary" size={20} />
               Process Mapping & Visualization
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
+              <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200 dark:bg-blue-900/20 dark:border-blue-800">
                 <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2 dark:bg-blue-900/30">
                   <Workflow size={24} className="text-blue-600" />
                 </div>
                 <p className="text-sm font-medium">Flowcharts</p>
                 <p className="text-xs text-muted-foreground">Auto-generated</p>
               </div>
-              <div className="text-center">
+              <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200 dark:bg-green-900/20 dark:border-green-800">
                 <div className="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2 dark:bg-green-900/30">
                   <Layers size={24} className="text-green-600" />
                 </div>
                 <p className="text-sm font-medium">Swimlanes</p>
                 <p className="text-xs text-muted-foreground">Multi-participant</p>
               </div>
-              <div className="text-center">
+              <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200 dark:bg-purple-900/20 dark:border-purple-800">
                 <div className="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-2 dark:bg-purple-900/30">
                   <Share2 size={24} className="text-purple-600" />
                 </div>
                 <p className="text-sm font-medium">BPMN</p>
                 <p className="text-xs text-muted-foreground">Industry standard</p>
               </div>
-              <div className="text-center">
+              <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200 dark:bg-orange-900/20 dark:border-orange-800">
                 <div className="w-16 h-16 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-2 dark:bg-orange-900/30">
                   <Export size={24} className="text-orange-600" />
                 </div>
                 <p className="text-sm font-medium">Export</p>
                 <p className="text-xs text-muted-foreground">PDF, PNG, SVG</p>
+              </div>
+            </div>
+            
+            <div className="mt-6 pt-4 border-t border-border">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-medium text-foreground">AI Model Training</h4>
+                  <p className="text-sm text-muted-foreground">Continuous learning from new processes</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm font-medium text-green-600">Active</p>
+                  <p className="text-xs text-muted-foreground">Last updated: Today</p>
+                </div>
               </div>
             </div>
           </div>

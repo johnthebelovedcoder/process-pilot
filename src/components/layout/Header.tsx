@@ -24,7 +24,7 @@ import {
   GitBranch,
   Activity
 } from 'lucide-react'
-import { useRouter } from 'next/navigation'
+import { useNavigate } from 'react-router-dom'
 
 // Mock notifications data
 const mockNotifications = [
@@ -91,7 +91,7 @@ export default function Header() {
   const notificationRef = useRef<HTMLDivElement>(null)
   const profileRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLDivElement>(null)
-  const router = useRouter()
+  const navigate = useNavigate()
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -144,7 +144,7 @@ export default function Header() {
 
   const handleSearchSelect = (item: any) => {
     if (item.type === 'page' || item.type === 'help') {
-      router.push(item.path)
+      navigate(item.path)
     } else if (item.type === 'action') {
       // Handle actions
       console.log('Action:', item.action)
@@ -155,7 +155,7 @@ export default function Header() {
 
   const handleSignOut = () => {
     // In a real app, this would handle authentication
-    router.push('/login')
+    navigate('/login')
   }
 
   const unreadCount = notifications.filter(n => !n.read).length

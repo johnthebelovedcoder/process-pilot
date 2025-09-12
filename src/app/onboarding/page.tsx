@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useNavigate } from 'react-router-dom'
 import { 
   Building2, 
   Users, 
@@ -54,7 +54,7 @@ const metrics = [
 ]
 
 export default function OnboardingPage() {
-  const router = useRouter()
+  const navigate = useNavigate()
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState({
     company: '',
@@ -72,7 +72,7 @@ export default function OnboardingPage() {
       setCurrentStep(currentStep + 1)
     } else {
       // Complete onboarding
-      router.push('/dashboard?onboarding=complete')
+      navigate('/dashboard?onboarding=complete')
     }
   }
 

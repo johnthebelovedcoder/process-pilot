@@ -252,7 +252,8 @@ export default function ExecutivePage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* KPI Metrics */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {kpiMetrics.map((metric) => (
           <div 
             key={metric.id}
@@ -268,8 +269,14 @@ export default function ExecutivePage() {
                 <DollarSign className="h-6 w-6 text-foreground" />
               </div>
               <div className="flex items-center space-x-1 text-sm">
-                {getTrendIcon(metric.trend)}
-                <span className={`font-semibold ${metric.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                {metric.trend === 'up' ? (
+                  <ArrowUpRight className="h-4 w-4 text-green-600" />
+                ) : (
+                  <ArrowDownRight className="h-4 w-4 text-red-600" />
+                )}
+                <span className={`font-semibold ${
+                  metric.trend === 'up' ? 'text-green-600' : 'text-red-600'
+                }`}>
                   {metric.change}
                 </span>
               </div>
@@ -316,7 +323,7 @@ export default function ExecutivePage() {
           <div className="p-6">
             <div className="space-y-4">
               {departmentMetrics.map((dept, index) => (
-                <div key={index} className="p-4 hover:bg-accent/50 rounded-lg transition-colors">
+                <div key={index} className="p-4 border border-border rounded-lg hover:bg-accent/50 transition-colors">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-3">
                       <div className="bg-muted p-2 rounded-lg">
@@ -358,9 +365,12 @@ export default function ExecutivePage() {
                   </div>
                   
                   <div className="mt-3">
-                    <div className="w-full bg-muted rounded-full h-1">
+                    <div className="w-full bg-muted rounded-full h-2">
                       <div 
-                        className="bg-primary h-1 rounded-full"
+                        className={`h-2 rounded-full ${
+                          dept.efficiency >= 95 ? 'bg-green-500' :
+                          dept.efficiency >= 90 ? 'bg-yellow-500' : 'bg-red-500'
+                        }`}
                         style={{ width: `${dept.efficiency}%` }}
                       ></div>
                     </div>
@@ -391,7 +401,7 @@ export default function ExecutivePage() {
                   </div>
                   
                   <h3 className="font-medium text-foreground mb-1">{alert.title}</h3>
-                  <p className="text-sm text-muted-foreground mb-2">{alert.description}</p>
+                  <p className="text-sm text-muted-foreground mb-3">{alert.description}</p>
                   
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">{alert.department}</span>
@@ -405,6 +415,12 @@ export default function ExecutivePage() {
                   </div>
                 </div>
               ))}
+            </div>
+            
+            <div className="mt-6 pt-4 border-t border-border">
+              <button className="w-full py-2 text-center text-sm text-muted-foreground hover:text-foreground border border-input rounded-md hover:bg-accent transition-colors">
+                View All Alerts
+              </button>
             </div>
           </div>
         </div>
@@ -423,7 +439,7 @@ export default function ExecutivePage() {
         <div className="p-6">
           <div className="grid gap-6 md:grid-cols-2">
             {initiatives.map((initiative) => (
-              <div key={initiative.id} className="border border-border rounded-lg p-6">
+              <div key={initiative.id} className="border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
                     <h3 className="font-semibold text-foreground mb-2">{initiative.name}</h3>
@@ -471,6 +487,13 @@ export default function ExecutivePage() {
                     <p className="font-semibold text-green-600">{initiative.roi}</p>
                   </div>
                 </div>
+                
+                <div className="mt-4 pt-4 border-t border-border">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">Impact: {initiative.impact}</span>
+                    <span className="font-medium text-foreground">Savings: {initiative.budget}</span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -485,7 +508,7 @@ export default function ExecutivePage() {
           
           <div className="p-6">
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-4 bg-muted/50 border border-border rounded-lg">
+              <div className="flex items-center justify-between p-4 bg-red-50 border border-red-200 rounded-lg dark:bg-red-900/20 dark:border-red-800">
                 <div className="flex items-center space-x-3">
                   <AlertTriangle className="h-5 w-5 text-red-600" />
                   <div>
@@ -496,7 +519,7 @@ export default function ExecutivePage() {
                 <span className="text-red-600 font-semibold">3</span>
               </div>
               
-              <div className="flex items-center justify-between p-4 bg-muted/50 border border-border rounded-lg">
+              <div className="flex items-center justify-between p-4 bg-yellow-50 border border-yellow-200 rounded-lg dark:bg-yellow-900/20 dark:border-yellow-800">
                 <div className="flex items-center space-x-3">
                   <Clock className="h-5 w-5 text-yellow-600" />
                   <div>
@@ -507,7 +530,7 @@ export default function ExecutivePage() {
                 <span className="text-yellow-600 font-semibold">8</span>
               </div>
               
-              <div className="flex items-center justify-between p-4 bg-muted/50 border border-border rounded-lg">
+              <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200 rounded-lg dark:bg-green-900/20 dark:border-green-800">
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="h-5 w-5 text-green-600" />
                   <div>
@@ -517,6 +540,16 @@ export default function ExecutivePage() {
                 </div>
                 <span className="text-green-600 font-semibold">24</span>
               </div>
+            </div>
+            
+            <div className="mt-6 pt-4 border-t border-border">
+              <div className="flex items-center justify-between">
+                <h3 className="font-medium text-foreground">Risk Mitigation Actions</h3>
+                <button className="text-sm text-primary hover:underline">View Details</button>
+              </div>
+              <p className="text-sm text-muted-foreground mt-2">
+                92% of identified risks have mitigation plans in place with assigned owners and timelines.
+              </p>
             </div>
           </div>
         </div>
@@ -528,41 +561,65 @@ export default function ExecutivePage() {
           
           <div className="p-6">
             <div className="space-y-6">
-              <div className="flex items-start space-x-3">
-                <div className="bg-muted p-2 rounded-lg">
-                  <TrendingUp className="h-5 w-5 text-foreground" />
+              <div className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg border border-blue-200 dark:bg-blue-900/20 dark:border-blue-800">
+                <div className="bg-blue-100 p-2 rounded-lg dark:bg-blue-900/30">
+                  <TrendingUp className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
                   <h3 className="font-medium text-foreground">Process Automation ROI</h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     Automated processes show 234% ROI on average, with payback period of 8.2 months.
                   </p>
+                  <div className="mt-2 flex items-center gap-2 text-sm">
+                    <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded dark:bg-blue-900/30 dark:text-blue-400">
+                      +12% from last quarter
+                    </span>
+                    <span className="text-muted-foreground">vs industry benchmark</span>
+                  </div>
                 </div>
               </div>
               
-              <div className="flex items-start space-x-3">
-                <div className="bg-muted p-2 rounded-lg">
-                  <Zap className="h-5 w-5 text-foreground" />
+              <div className="flex items-start space-x-3 p-4 bg-green-50 rounded-lg border border-green-200 dark:bg-green-900/20 dark:border-green-800">
+                <div className="bg-green-100 p-2 rounded-lg dark:bg-green-900/30">
+                  <Zap className="h-5 w-5 text-green-600 dark:text-green-400" />
                 </div>
                 <div>
                   <h3 className="font-medium text-foreground">Efficiency Gains</h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     Top performing departments achieved 95%+ efficiency through standardization.
                   </p>
+                  <div className="mt-2 flex items-center gap-2 text-sm">
+                    <span className="px-2 py-1 bg-green-100 text-green-800 rounded dark:bg-green-900/30 dark:text-green-400">
+                      3 departments leading
+                    </span>
+                    <span className="text-muted-foreground">in peer comparison</span>
+                  </div>
                 </div>
               </div>
               
-              <div className="flex items-start space-x-3">
-                <div className="bg-muted p-2 rounded-lg">
-                  <Shield className="h-5 w-5 text-foreground" />
+              <div className="flex items-start space-x-3 p-4 bg-purple-50 rounded-lg border border-purple-200 dark:bg-purple-900/20 dark:border-purple-800">
+                <div className="bg-purple-100 p-2 rounded-lg dark:bg-purple-900/30">
+                  <Shield className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
                   <h3 className="font-medium text-foreground">Compliance Excellence</h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     98.5% compliance score maintained across all regulatory frameworks.
                   </p>
+                  <div className="mt-2 flex items-center gap-2 text-sm">
+                    <span className="px-2 py-1 bg-purple-100 text-purple-800 rounded dark:bg-purple-900/30 dark:text-purple-400">
+                      Industry leading
+                    </span>
+                    <span className="text-muted-foreground">benchmark achievement</span>
+                  </div>
                 </div>
               </div>
+            </div>
+            
+            <div className="mt-6 pt-4 border-t border-border">
+              <button className="w-full py-2 text-center text-sm text-primary hover:underline">
+                View Detailed Analytics Report
+              </button>
             </div>
           </div>
         </div>

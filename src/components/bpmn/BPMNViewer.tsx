@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, useState } from 'react'
 import { BPMNProcess } from '@/lib/bpmn-generator'
 import { ZoomIn, ZoomOut, Maximize2, Download, Move } from 'lucide-react'

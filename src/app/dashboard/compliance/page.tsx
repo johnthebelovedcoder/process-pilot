@@ -360,10 +360,13 @@ export default function CompliancePage() {
         <div className="space-y-8">
           {/* Compliance Frameworks */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Compliance Frameworks</h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold">Compliance Frameworks</h3>
+              <button className="text-sm text-primary hover:underline">View All Frameworks</button>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {complianceFrameworks.map((framework) => (
-                <div key={framework.id} className="bg-card p-6 rounded-lg border border-border">
+                <div key={framework.id} className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
@@ -450,44 +453,55 @@ export default function CompliancePage() {
       {/* Audit Findings Tab */}
       {activeTab === 'audit-findings' && (
         <div>
-          {/* Filters */}
-          <div className="flex items-center gap-4 mb-6 bg-card p-4 rounded-lg border border-border">
-            <Filter size={16} className="text-muted-foreground" />
-            <select
-              value={filterSeverity}
-              onChange={(e) => setFilterSeverity(e.target.value)}
-              className="px-3 py-2 bg-background border border-input rounded-md"
-            >
-              <option value="all">All Severities</option>
-              <option value="critical">Critical</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low</option>
-            </select>
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2 bg-background border border-input rounded-md"
-            >
-              <option value="all">All Statuses</option>
-              <option value="pending">Pending</option>
-              <option value="in_progress">In Progress</option>
-              <option value="completed">Completed</option>
-              <option value="overdue">Overdue</option>
-            </select>
-            <button className="ml-auto flex items-center gap-2 px-4 py-2 border border-input rounded-md hover:bg-accent">
-              <Download size={16} />
-              Export Findings
-            </button>
+          {/* Filters and Summary */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+            <div className="lg:col-span-3 bg-card p-4 rounded-lg border border-border">
+              <div className="flex flex-wrap items-center gap-4">
+                <Filter size={16} className="text-muted-foreground" />
+                <select
+                  value={filterSeverity}
+                  onChange={(e) => setFilterSeverity(e.target.value)}
+                  className="px-3 py-2 bg-background border border-input rounded-md text-sm"
+                >
+                  <option value="all">All Severities</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select
+                  value={filterStatus}
+                  onChange={(e) => setFilterStatus(e.target.value)}
+                  className="px-3 py-2 bg-background border border-input rounded-md text-sm"
+                >
+                  <option value="all">All Statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                  <option value="overdue">Overdue</option>
+                </select>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span>{filteredFindings.length} findings</span>
+                  <span>•</span>
+                  <span>{filteredFindings.filter(f => f.status === 'overdue').length} overdue</span>
+                </div>
+              </div>
+            </div>
+            <div className="bg-card p-4 rounded-lg border border-border flex items-center justify-center">
+              <button className="flex items-center gap-2 px-4 py-2 border border-input rounded-md hover:bg-accent w-full justify-center">
+                <Download size={16} />
+                <span>Export Findings</span>
+              </button>
+            </div>
           </div>
 
           {/* Findings List */}
           <div className="space-y-4">
             {filteredFindings.map((finding) => (
-              <div key={finding.id} className="bg-card p-6 rounded-lg border border-border">
+              <div key={finding.id} className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
+                    <div className="flex items-center gap-3 mb-2 flex-wrap">
                       <h4 className="font-semibold">{finding.title}</h4>
                       <span className={`px-2 py-1 text-xs rounded ${getSeverityColor(finding.severity)}`}>
                         {finding.severity}
@@ -495,6 +509,11 @@ export default function CompliancePage() {
                       <span className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded dark:bg-blue-900/30 dark:text-blue-400">
                         {finding.framework}
                       </span>
+                      {finding.status === 'overdue' && (
+                        <span className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded dark:bg-red-900/30 dark:text-red-400">
+                          Overdue
+                        </span>
+                      )}
                     </div>
                     <p className="text-sm text-muted-foreground mb-3">{finding.description}</p>
                     <p className="text-sm">
@@ -575,11 +594,33 @@ export default function CompliancePage() {
       {activeTab === 'controls' && (
         <div>
           <div className="mb-6 flex items-center justify-between">
-            <h3 className="text-lg font-semibold">Compliance Controls</h3>
+            <div>
+              <h3 className="text-lg font-semibold">Compliance Controls</h3>
+              <p className="text-sm text-muted-foreground">Manage and monitor compliance controls across frameworks</p>
+            </div>
             <button className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90">
               <Plus size={16} />
               Add Control
             </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div className="bg-card p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">Total Controls</p>
+              <p className="text-2xl font-bold">{complianceControls.length}</p>
+            </div>
+            <div className="bg-card p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">Completed</p>
+              <p className="text-2xl font-bold">{complianceControls.filter(c => c.status === 'completed').length}</p>
+            </div>
+            <div className="bg-card p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">In Progress</p>
+              <p className="text-2xl font-bold">{complianceControls.filter(c => c.status === 'in_progress').length}</p>
+            </div>
+            <div className="bg-card p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">Pending</p>
+              <p className="text-2xl font-bold">{complianceControls.filter(c => c.status === 'pending').length}</p>
+            </div>
           </div>
 
           <div className="bg-card rounded-lg border border-border overflow-hidden">
@@ -628,7 +669,10 @@ export default function CompliancePage() {
                       <div className="flex items-center gap-2">
                         <div className="w-16 bg-secondary rounded-full h-2">
                           <div
-                            className="bg-primary h-2 rounded-full"
+                            className={`h-2 rounded-full ${
+                              control.effectiveness >= 90 ? 'bg-green-500' :
+                              control.effectiveness >= 70 ? 'bg-yellow-500' : 'bg-red-500'
+                            }`}
                             style={{ width: `${control.effectiveness}%` }}
                           />
                         </div>
@@ -659,20 +703,40 @@ export default function CompliancePage() {
       {/* Data Requests Tab */}
       {activeTab === 'data-requests' && (
         <div>
-          <div className="mb-6 flex items-center justify-between">
-            <h3 className="text-lg font-semibold">Data Subject Requests (GDPR)</h3>
-            <button className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90">
-              <Plus size={16} />
-              New Request
-            </button>
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+            <div className="lg:col-span-3">
+              <h3 className="text-lg font-semibold">Data Subject Requests (GDPR)</h3>
+              <p className="text-sm text-muted-foreground">Manage and track all data subject requests</p>
+            </div>
+            <div className="flex justify-end">
+              <button className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90">
+                <Plus size={16} />
+                <span>New Request</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div className="bg-card p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">Pending Requests</p>
+              <p className="text-2xl font-bold">{dataSubjectRequests.filter(r => r.status === 'pending').length}</p>
+            </div>
+            <div className="bg-card p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">In Progress</p>
+              <p className="text-2xl font-bold">{dataSubjectRequests.filter(r => r.status === 'in_progress').length}</p>
+            </div>
+            <div className="bg-card p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">Completed</p>
+              <p className="text-2xl font-bold">{dataSubjectRequests.filter(r => r.status === 'completed').length}</p>
+            </div>
           </div>
 
           <div className="space-y-4">
             {dataSubjectRequests.map((request) => (
-              <div key={request.id} className="bg-card p-6 rounded-lg border border-border">
-                <div className="flex items-start justify-between mb-4">
+              <div key={request.id} className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
+                <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                   <div>
-                    <div className="flex items-center gap-3 mb-2">
+                    <div className="flex items-center gap-3 mb-2 flex-wrap">
                       <h4 className="font-semibold">
                         {request.type.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} Request
                       </h4>
@@ -696,11 +760,11 @@ export default function CompliancePage() {
                   <div className="flex items-center gap-2">
                     <button className="flex items-center gap-1 px-3 py-1 border border-input rounded-md hover:bg-accent text-sm">
                       <Eye size={14} />
-                      View
+                      <span>View</span>
                     </button>
                     <button className="flex items-center gap-1 px-3 py-1 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 text-sm">
                       <Edit size={14} />
-                      Process
+                      <span>Process</span>
                     </button>
                   </div>
                 </div>

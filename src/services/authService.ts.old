@@ -1,0 +1,119 @@
+// Real authentication service - connects to backend API
+interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}
+
+interface LoginResponse {
+  user: User;
+  token: string;
+}
+
+interface RegisterData {
+  username: string;
+  email: string;
+  password: string;
+}
+
+interface RegisterResponse {
+  user: User;
+  token: string;
+}
+
+class AuthService {
+  private baseUrl = process.env.NEXT_PUBLIC_API_URL;
+
+  // Login user
+  async login(email: string, password: string): Promise<LoginResponse> {
+    console.log('AuthService: Starting login process');
+    
+    const response = await fetch(`${this.baseUrl}/token`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({
+        username: email,
+        password: password,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.detail || 'Login failed');
+    }
+
+    const data = await response.json();
+    console.log('AuthService: Login successful, returning user');
+    return {
+      user: {
+        id: data.user_id || '1', // Adjust based on your API response
+        name: data.username || email,
+        email: email,
+        role: data.role || 'User',
+      },
+      token: data.access_token,
+    };
+  }
+
+  // Register new user
+  async register(userData: RegisterData): Promise<RegisterResponse> {
+    console.log('AuthService: Starting registration process');
+    
+    const response = await fetch(`${this.baseUrl}/users/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(userData),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.detail || 'Registration failed');
+    }
+
+    const data = await response.json();
+    console.log('AuthService: Registration successful, returning user');
+    return {
+      user: {
+        id: data.id,
+        name: data.username,
+        email: data.email,
+        role: data.role || 'User',
+      },
+      token: data.access_token,
+    };
+  }
+
+  async logout(): Promise<void> {
+    return Promise.resolve();
+  }
+
+  // Get current user information
+  async getCurrentUser(token: string): Promise<User> {
+    const response = await fetch(`${this.baseUrl}/users/me/`, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.detail || 'Failed to get user information');
+    }
+
+    const data = await response.json();
+    return {
+      id: data.id,
+      name: data.username,
+      email: data.email,
+      role: data.role || 'User',
+    };
+  }
+}
+
+export const authService = new AuthService();

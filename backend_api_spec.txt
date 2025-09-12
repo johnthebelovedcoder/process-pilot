@@ -1,0 +1,1361 @@
+
+# Backend API Specification for ProcessPilot
+
+This document outlines the backend API endpoints required for the ProcessPilot application.
+
+## Authentication
+
+### POST /api/login
+- **Description:** Authenticates a user and returns a JWT token.
+- **Request Body:**
+  ```json
+  {
+    "email": "user@example.com",
+    "password": "password"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "token": "jwt_token"
+  }
+  ```
+
+### POST /api/logout
+- **Description:** Logs out the current user.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### POST /api/register
+- **Description:** Registers a new user.
+- **Request Body:**
+  ```json
+  {
+    "name": "John Doe",
+    "email": "user@example.com",
+    "password": "password"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "user": {
+      "id": "user_id",
+      "name": "John Doe",
+      "email": "user@example.com"
+    }
+  }
+  ```
+
+### POST /api/forgot-password
+- **Description:** Sends a password reset link to the user's email.
+- **Request Body:**
+  ```json
+  {
+    "email": "user@example.com"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+## Dashboard
+
+### GET /api/dashboard/performance-metrics
+- **Description:** Get key performance metrics for the dashboard.
+- **Response:**
+  ```json
+  [
+    {
+      "title": "Discovery Coverage",
+      "value": "78%",
+      "change": "+12.5%",
+      "trend": "up"
+    },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/today-stats
+- **Description:** Get statistics for the current day.
+- **Response:**
+  ```json
+  [
+    { "label": "Processes Recorded", "value": "23", "change": "+12" },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/recent-activity
+- **Description:** Get a feed of recent activities.
+- **Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "type": "process",
+      "message": "New process discovered: Customer Onboarding",
+      "value": "12 steps",
+      "time": "5 min ago",
+      "status": "success"
+    },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/component-usage
+- **Description:** Get usage statistics for different components.
+- **Response:**
+  ```json
+  [
+    { "name": "Audio Recording", "usage": 456, "percentage": 89, "trend": "+35%" },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/system-resources
+- **Description:** Get CPU and memory usage for different servers.
+- **Response:**
+  ```json
+  [
+    {
+      "name": "API Server 1",
+      "cpu": 45,
+      "memory": 62,
+      "status": "healthy",
+      "region": "US-East"
+    },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/process-data
+- **Description:** Get data for the process bar chart.
+- **Response:**
+  ```json
+  [
+    { "month": "Jan", "processes": 120 },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/system-connections
+- **Description:** Get a list of connected enterprise systems.
+- **Response:**
+  ```json
+  [
+    { "name": "Salesforce CRM", "status": "connected", "type": "CRM" },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/discovery-progress
+- **Description:** Get the progress of system connections, process mapping, and documentation.
+- **Response:**
+  ```json
+  {
+    "systemConnections": 85,
+    "processMapping": 78,
+    "documentation": 92
+  }
+  ```
+
+### GET /api/dashboard/recent-discoveries
+- **Description:** Get a list of recently discovered processes.
+- **Response:**
+  ```json
+  [
+    { "name": "Customer Onboarding", "status": "completed" },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/process-optimization
+- **Description:** Get data for the process optimization center.
+- **Response:**
+  ```json
+  {
+    "heatMap": [...],
+    "bottlenecks": [...],
+    "recommendations": [...]
+  }
+  ```
+
+### GET /api/dashboard/compliance
+- **Description:** Get data for the compliance dashboard.
+- **Response:**
+  ```json
+  {
+    "frameworkStatus": [...],
+    "recentEvents": [...],
+    "overallScore": 87
+  }
+  ```
+
+### GET /api/dashboard/feature-usage
+- **Description:** Get usage statistics for different features.
+- **Response:**
+  ```json
+  [
+    { "name": "Audio Recording", "usage": 456, "percentage": 89, "trend": "+35%" },
+    ...
+  ]
+  ```
+
+### GET /api/dashboard/executive-analytics
+- **Description:** Get data for the executive analytics hub.
+- **Response:**
+  ```json
+  {
+    "businessImpact": 1200000,
+    "industryComparison": {...},
+    "efficiencyTrend": [...]
+  }
+  ```
+
+### GET /api/dashboard/security-overview
+- **Description:** Get an overview of the security status.
+- **Response:**
+  ```json
+  {
+    "ssl": "valid",
+    "firewall": "active",
+    "pendingUpdates": 3,
+    "twoFactor": "98%"
+  }
+  ```
+
+## Discovery
+
+### POST /api/discovery/start
+- **Description:** Start the process discovery.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/discovery/status
+- **Description:** Get the status of the process discovery.
+- **Response:**
+  ```json
+  {
+    "status": "running",
+    "progress": 75
+  }
+  ```
+
+### GET /api/discovery/metrics
+- **Description:** Get discovery metrics.
+- **Response:**
+  ```json
+  {
+    "discoveryCoverage": 85,
+    "processHealth": 84,
+    "criticalIssues": 12
+  }
+  ```
+
+### GET /api/discovery/connections
+- **Description:** Get the list of system connections.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "name": "Salesforce CRM", "type": "CRM", "status": "connected", "lastSeen": "2 min ago" },
+    ...
+  ]
+  ```
+
+### GET /api/discovery/processes
+- **Description:** Get the list of discovered processes.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "name": "Customer Onboarding", "steps": 12, "systems": ["Salesforce CRM", "Slack"], "lastUpdated": "5 min ago", "status": "active" },
+    ...
+  ]
+  ```
+
+### GET /api/discovery/performance
+- **Description:** Get performance data for discovered processes.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "processName": "Customer Onboarding", "avgTime": 45, "expectedTime": 30, "efficiency": 67, "bottlenecks": ["Document Verification", "Manager Approval"] },
+    ...
+  ]
+  ```
+
+### GET /api/discovery/changes
+- **Description:** Get a log of recent process changes.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "processId": "1", "processName": "Customer Onboarding", "changeType": "modified", "description": "Added document verification step", "timestamp": "2 hours ago", "impact": "medium" },
+    ...
+  ]
+  ```
+
+### GET /api/discovery/compliance
+- **Description:** Get the compliance status of different frameworks.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "framework": "SOX", "status": "compliant", "lastChecked": "1 day ago", "violations": 0 },
+    ...
+  ]
+  ```
+
+## Documentation
+
+### GET /api/documentation
+- **Description:** Get a list of all documentation pages. Supports filtering and sorting.
+- **Query Params:** `category`, `difficulty`, `department`, `sortBy`
+- **Response:**
+  ```json
+  [
+    {
+      "id": "1",
+      "title": "Getting Started with Process Discovery",
+      "description": "Learn how to set up and configure ProcessPilot to automatically discover your business processes",
+      "category": "getting-started",
+      "lastUpdated": "2023-08-25",
+      "readingTime": "12 min",
+      "views": 1247,
+      "status": "published",
+      "difficulty": "beginner",
+      "author": {
+        "name": "ProcessPilot Team",
+        "avatar": "/avatars/team.jpg"
+      },
+      "department": "Customer Success"
+    },
+    ...
+  ]
+  ```
+
+### GET /api/documentation/{id}
+- **Description:** Get the content of a single documentation page.
+- **Response:**
+  ```json
+  {
+    "id": "1",
+    "title": "Getting Started with Process Discovery",
+    "content": "..."
+  }
+  ```
+
+### POST /api/documentation
+- **Description:** Create a new documentation page.
+- **Request Body:**
+  ```json
+  {
+    "title": "New Documentation",
+    "content": "...",
+    "category": "...",
+    "difficulty": "...",
+    "department": "..."
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "id": "new_doc_id"
+  }
+  ```
+
+### PUT /api/documentation/{id}
+- **Description:** Update a documentation page.
+- **Request Body:**
+  ```json
+  {
+    "title": "Updated Documentation",
+    "content": "..."
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### DELETE /api/documentation/{id}
+- **Description:** Delete a documentation page.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/documentation/stats
+- **Description:** Get documentation statistics.
+- **Response:**
+  ```json
+  {
+    "documentationCoverage": 84,
+    "userAdoptionRate": 72,
+    "processEfficiencyGain": 32,
+    "knowledgeRetention": 68
+  }
+  ```
+
+### GET /api/documentation/popular
+- **Description:** Get a list of popular topics.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "title": "Process Discovery Setup", "views": 1247 },
+    ...
+  ]
+  ```
+
+### GET /api/documentation/recent
+- **Description:** Get a list of recently updated documentation pages.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "title": "Getting Started with Process Discovery", "lastUpdated": "2023-08-25" },
+    ...
+  ]
+  ```
+
+### GET /api/departments
+- **Description:** Get a list of all departments.
+- **Response:**
+  ```json
+  [
+    { "id": "customer-success", "name": "Customer Success", "count": 12 },
+    ...
+  ]
+  ```
+
+## Templates
+
+### GET /api/templates
+- **Description:** Get a list of all process templates. Supports filtering and sorting.
+- **Query Params:** `category`, `sortBy`
+- **Response:**
+  ```json
+  [
+    {
+      "id": "1",
+      "name": "Invoice Processing Workflow",
+      "category": "finance",
+      "description": "Standard accounts payable process for invoice receipt, approval, and payment",
+      "steps": 8,
+      "avgTime": "2-4 hours",
+      "difficulty": "Easy",
+      "rating": 4.8,
+      "uses": 1240,
+      "tags": ["Finance", "Approval", "Automation"],
+      "featured": true,
+      "lastUpdated": "2024-01-15"
+    },
+    ...
+  ]
+  ```
+
+### GET /api/templates/{id}
+- **Description:** Get the details of a single process template.
+- **Response:**
+  ```json
+  {
+    "id": "1",
+    "name": "Invoice Processing Workflow",
+    ...
+  }
+  ```
+
+### POST /api/templates
+- **Description:** Create a new process template.
+- **Request Body:**
+  ```json
+  {
+    "name": "New Template",
+    "description": "...",
+    ...
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "id": "new_template_id"
+  }
+  ```
+
+### POST /api/templates/import
+- **Description:** Import a process template.
+- **Request Body:**
+  ```json
+  {
+    "file": "..."
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### PUT /api/templates/{id}
+- **Description:** Update a process template.
+- **Request Body:**
+  ```json
+  {
+    "name": "Updated Template",
+    ...
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### DELETE /api/templates/{id}
+- **Description:** Delete a process template.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### POST /api/templates/{id}/use
+- **Description:** Use a process template.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/templates/categories
+- **Description:** Get a list of all template categories.
+- **Response:**
+  ```json
+  [
+    { "id": "all", "name": "All Templates", "count": 24 },
+    ...
+  ]
+  ```
+
+### GET /api/templates/tags
+- **Description:** Get a list of all template tags.
+- **Response:**
+  ```json
+  [
+    "Finance",
+    "HR",
+    ...
+  ]
+  ```
+
+## Optimization
+
+### GET /api/optimizations/recommendations
+- **Description:** Get a list of optimization recommendations. Supports filtering.
+- **Query Params:** `priority`, `type`
+- **Response:**
+  ```json
+  [
+    {
+      "id": "opt-1",
+      "processId": "proc-001",
+      "processName": "Invoice Approval Workflow",
+      "type": "automation",
+      "priority": "high",
+      "impact": "high",
+      "effort": "medium",
+      "title": "Automate Invoice Pre-approval for Amounts Under $1,000",
+      ...
+    },
+    ...
+  ]
+  ```
+
+### GET /api/optimizations/recommendations/{id}
+- **Description:** Get the details of a single recommendation.
+- **Response:**
+  ```json
+  {
+    "id": "opt-1",
+    ...
+  }
+  ```
+
+### POST /api/optimizations/recommendations/{id}/implement
+- **Description:** Start the implementation of a recommendation.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### POST /api/optimizations/recommendations/{id}/approve
+- **Description:** Approve a recommendation.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/optimizations/bottlenecks
+- **Description:** Get a list of all process bottlenecks.
+- **Response:**
+  ```json
+  [
+    {
+      "id": "bot-1",
+      "processId": "proc-001",
+      "processName": "Invoice Approval Workflow",
+      "name": "Manager Approval Delay",
+      "avgWaitTime": "2.1 hours",
+      "frequency": "85%",
+      "impact": "High",
+      "resolution": "Automate approvals for amounts under $1,000"
+    },
+    ...
+  ]
+  ```
+
+### GET /api/optimizations/bottlenecks/{id}
+- **Description:** Get the details of a single bottleneck.
+- **Response:**
+  ```json
+  {
+    "id": "bot-1",
+    ...
+  }
+  ```
+
+### GET /api/optimizations/metrics
+- **Description:** Get key optimization metrics.
+- **Response:**
+  ```json
+  {
+    "totalProcesses": 247,
+    "optimizedProcesses": 89,
+    ...
+  }
+  ```
+
+### GET /api/optimizations/categories
+- **Description:** Get a list of optimization categories.
+- **Response:**
+  ```json
+  [
+    {
+      "name": "Automation",
+      "count": 45,
+      "avgSavings": 125000,
+      "difficulty": "medium"
+    },
+    ...
+  ]
+  ```
+
+### GET /api/optimizations/system-impact
+- **Description:** Get data about the impact of optimizations on different systems.
+- **Response:**
+  ```json
+  [
+    { "system": "SAP ERP", "impact": 85, "recommendations": 18 },
+    ...
+  ]
+  ```
+
+### GET /api/optimizations/roi-analysis
+- **Description:** Get data for ROI analysis.
+- **Response:**
+  ```json
+  {
+    "cumulativeSavings": [...],
+    "roiByCategory": [...],
+    "financialImpact": {...}
+  }
+  ```
+
+### GET /api/optimizations/implementation-pipeline
+- **Description:** Get the status of optimizations that are in progress.
+- **Response:**
+  ```json
+  [
+    {
+      "id": "opt-2",
+      "title": "Eliminate Redundant Data Entry in Customer Onboarding",
+      "processName": "Customer Onboarding",
+      "status": "in_progress",
+      "progress": 37.5
+    },
+    ...
+  ]
+  ```
+
+### GET /api/optimizations/resource-allocation
+- **Description:** Get data about resource allocation for optimization projects.
+- **Response:**
+  ```json
+  {
+    "developmentTeam": 80,
+    "businessAnalysts": 60,
+    "changeManagement": 45
+  }
+  ```
+
+### GET /api/optimizations/success-metrics
+- **Description:** Get metrics about the success of optimization projects.
+- **Response:**
+  ```json
+  {
+    "completedOptimizations": 89,
+    "totalOptimizations": 107,
+    "successRate": 92,
+    "avgImplementationTime": 6.2
+  }
+  ```
+
+### POST /api/optimizations/run-analysis
+- **Description:** Trigger the AI analysis of processes.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+## Comparison
+
+### GET /api/comparison/{processId}
+- **Description:** Get comparison data for a specific process.
+- **Query Params:** `type` (before-after, period-comparison, version-comparison), `timeRange`
+- **Response:**
+  ```json
+  {
+    "before": {...},
+    "after": {...},
+    "improvements": [...],
+    "timeline": [...]
+  }
+  ```
+
+### GET /api/comparison/{processId}/versions
+- **Description:** Get available versions of a process for comparison.
+- **Response:**
+  ```json
+  [
+    { "id": "v1.0", "name": "Initial Process", "date": "2023-10-15" },
+    ...
+  ]
+  ```
+
+### GET /api/processes
+- **Description:** Get a list of all processes.
+- **Response:**
+  ```json
+  [
+    { "id": "invoice-processing", "name": "Invoice Processing" },
+    ...
+  ]
+  ```
+
+### POST /api/comparison/export
+- **Description:** Export comparison data.
+- **Request Body:**
+  ```json
+  {
+    "format": "PDF"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "downloadUrl": "..."
+  }
+  ```
+
+## Analytics
+
+### GET /api/analytics
+- **Description:** Get main analytics data.
+- **Query Params:** `timeRange`, `process`
+- **Response:**
+  ```json
+  {
+    "kpis": [...],
+    "processDistribution": [...],
+    "efficiencyDistribution": [...],
+    "complianceDistribution": [...]
+  }
+  ```
+
+### GET /api/analytics/kpis
+- **Description:** Get key performance indicators.
+- **Response:**
+  ```json
+  [
+    { "name": "Processes Discovered", "value": "1,247", "change": "+28.5%", "trend": "up" },
+    ...
+  ]
+  ```
+
+### GET /api/analytics/charts/{chartName}
+- **Description:** Get data for a specific chart.
+- **Query Params:** `timeRange`
+- **Response:**
+  ```json
+  [
+    { "date": "Jan 2023", "value": 120 },
+    ...
+  ]
+  ```
+
+### GET /api/analytics/alerts
+- **Description:** Get a list of threshold alerts.
+- **Response:**
+  ```json
+  [
+    { "id": 1, "metric": "Process Efficiency", "currentValue": 89.2, "threshold": 90, "status": "warning", "message": "Efficiency below target threshold", "time": "2 hours ago" },
+    ...
+  ]
+  ```
+
+### GET /api/analytics/recommendations
+- **Description:** Get a list of AI-powered recommendations.
+- **Response:**
+  ```json
+  [
+    { "id": 1, "title": "Implement Parallel Approvals", "description": "Reduce Invoice Processing time by 35% with parallel approval workflow", "potentialSavings": "$45K/year", "effort": "Low" },
+    ...
+  ]
+  ```
+
+### GET /api/analytics/compliance-metrics
+- **Description:** Get compliance metrics.
+- **Response:**
+  ```json
+  {
+    "frameworkScores": [...],
+    "auditReadiness": [...]
+  }
+  ```
+
+### GET /api/analytics/forecast
+- **Description:** Get forecast data for predictive analytics.
+- **Response:**
+  ```json
+  [
+    { "date": "Current", "value": 89.2 },
+    ...
+  ]
+  ```
+
+### GET /api/analytics/anomalies
+- **Description:** Get data about detected anomalies.
+- **Response:**
+  ```json
+  [
+    { "date": "2023-04-15", "value": 88 },
+    ...
+  ]
+  ```
+
+### GET /api/analytics/benchmarking
+- **Description:** Get industry benchmarking data.
+- **Response:**
+  ```json
+  [
+    { "date": "Jan 2023", "value": 75 },
+    ...
+  ]
+  ```
+
+### POST /api/analytics/export
+- **Description:** Export analytics data.
+- **Request Body:**
+  ```json
+  {
+    "format": "PDF"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "downloadUrl": "..."
+  }
+  ```
+
+## Reports
+
+### GET /api/reports/templates
+- **Description:** Get a list of all report templates.
+- **Query Params:** `category`
+- **Response:**
+  ```json
+  [
+    { "id": "1", "name": "Process Performance Report", "description": "Comprehensive analysis of process efficiency and bottlenecks", "category": "Analytics", "lastModified": "2023-08-20", "createdBy": "Sarah Wilson" },
+    ...
+  ]
+  ```
+
+### POST /api/reports
+- **Description:** Generate a new report from a template.
+- **Request Body:**
+  ```json
+  {
+    "templateId": "1",
+    "name": "My Report",
+    "format": "PDF"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "reportId": "new_report_id"
+  }
+  ```
+
+### GET /api/reports
+- **Description:** Get a list of all generated reports.
+- **Response:**
+  ```json
+  [
+    { "id": "1", "name": "Process Performance Report - Aug 2023", "template": "Process Performance Report", "generatedBy": "Sarah Wilson", "generatedAt": "2023-08-25 09:30:00", "status": "completed", "size": "2.4 MB", "format": "PDF" },
+    ...
+  ]
+  ```
+
+### GET /api/reports/{id}
+- **Description:** Get the details of a single generated report.
+- **Response:**
+  ```json
+  {
+    "id": "1",
+    ...
+  }
+  ```
+
+### DELETE /api/reports/{id}
+- **Description:** Delete a generated report.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### POST /api/reports/{id}/export
+- **Description:** Export a generated report in a specific format.
+- **Request Body:**
+  ```json
+  {
+    "format": "PDF"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "downloadUrl": "..."
+  }
+  ```
+
+### GET /api/reports/{id}/download
+- **Description:** Download a generated report.
+- **Response:** File stream
+
+### GET /api/reports/categories
+- **Description:** Get a list of all report categories.
+- **Response:**
+  ```json
+  [
+    "Analytics",
+    "Compliance",
+    ...
+  ]
+  ```
+
+### POST /api/reports/schedule
+- **Description:** Schedule a report to be generated periodically.
+- **Request Body:**
+  ```json
+  {
+    "templateId": "1",
+    "name": "Weekly Report",
+    "format": "PDF",
+    "schedule": "weekly"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+## Settings
+
+### GET /api/users/me
+- **Description:** Get the current user's profile information.
+- **Response:**
+  ```json
+  {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@company.com",
+    ...
+  }
+  ```
+
+### PUT /api/users/me
+- **Description:** Update the current user's profile information.
+- **Request Body:**
+  ```json
+  {
+    "firstName": "John",
+    ...
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### POST /api/users/me/avatar
+- **Description:** Upload a new profile photo.
+- **Request Body:** `multipart/form-data` with the image file.
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "avatarUrl": "..."
+  }
+  ```
+
+### PUT /api/users/me/password
+- **Description:** Change the user's password.
+- **Request Body:**
+  ```json
+  {
+    "currentPassword": "...",
+    "newPassword": "..."
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### PUT /api/users/me/preferences
+- **Description:** Update account preferences.
+- **Request Body:**
+  ```json
+  {
+    "timezone": "...",
+    "language": "..."
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/users
+- **Description:** Get a list of all users.
+- **Response:**
+  ```json
+  [
+    { "id": 1, "name": "John Doe", "email": "john.doe@company.com", "role": "Admin", "status": "Active", "lastActive": "2 hours ago" },
+    ...
+  ]
+  ```
+
+### POST /api/users
+- **Description:** Add a new user.
+- **Request Body:**
+  ```json
+  {
+    "name": "Jane Doe",
+    "email": "jane.doe@company.com",
+    "role": "Analyst"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "user": {...}
+  }
+  ```
+
+### PUT /api/users/{id}
+- **Description:** Update a user's information.
+- **Request Body:**
+  ```json
+  {
+    "name": "Jane Smith",
+    "role": "Manager"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### DELETE /api/users/{id}
+- **Description:** Delete a user.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/roles
+- **Description:** Get a list of all roles.
+- **Response:**
+  ```json
+  [
+    { "id": 1, "name": "Admin", "description": "Full access to all features and settings", "permissions": "All permissions" },
+    ...
+  ]
+  ```
+
+### POST /api/roles
+- **Description:** Create a new role.
+- **Request Body:**
+  ```json
+  {
+    "name": "New Role",
+    "description": "...",
+    "permissions": "..."
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "role": {...}
+  }
+  ```
+
+### PUT /api/roles/{id}
+- **Description:** Update a role.
+- **Request Body:**
+  ```json
+  {
+    "name": "Updated Role",
+    ...
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### DELETE /api/roles/{id}
+- **Description:** Delete a role.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/notifications/settings
+- **Description:** Get the user's notification preferences.
+- **Response:**
+  ```json
+  {
+    "discoveryUpdates": true,
+    "systemAlerts": true,
+    ...
+  }
+  ```
+
+### PUT /api/notifications/settings
+- **Description:** Update the user's notification preferences.
+- **Request Body:**
+  ```json
+  {
+    "discoveryUpdates": false,
+    ...
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/security/settings
+- **Description:** Get the user's security settings.
+- **Response:**
+  ```json
+  {
+    "twoFactorEnabled": true,
+    "loginAlerts": true
+  }
+  ```
+
+### PUT /api/security/settings
+- **Description:** Update the user's security settings.
+- **Request Body:**
+  ```json
+  {
+    "twoFactorEnabled": false,
+    ...
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/security/sessions
+- **Description:** Get a list of active sessions.
+- **Response:**
+  ```json
+  [
+    { "id": 1, "device": "Chrome on Windows", "location": "San Francisco, CA", "lastActive": "2 hours ago" },
+    ...
+  ]
+  ```
+
+### DELETE /api/security/sessions/{id}
+- **Description:** Revoke a session.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/security/connected-apps
+- **Description:** Get a list of connected applications.
+- **Response:**
+  ```json
+  [
+    { "id": 1, "name": "Slack", "connectedAt": "2 weeks ago" },
+    ...
+  ]
+  ```
+
+### DELETE /api/security/connected-apps/{id}
+- **Description:** Disconnect an application.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### PUT /api/users/me/appearance
+- **Description:** Update the user's appearance preferences.
+- **Request Body:**
+  ```json
+  {
+    "theme": "dark"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/system/settings
+- **Description:** Get system-level settings.
+- **Response:**
+  ```json
+  {
+    "dataRetention": "1 year",
+    "performanceMonitoring": true,
+    ...
+  }
+  ```
+
+### PUT /api/system/settings
+- **Description:** Update system-level settings.
+- **Request Body:**
+  ```json
+  {
+    "dataRetention": "90 days",
+    ...
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+### GET /api/system/api-keys
+- **Description:** Get a list of API keys.
+- **Response:**
+  ```json
+  [
+    { "id": 1, "name": "My App", "lastUsed": "2 hours ago" },
+    ...
+  ]
+  ```
+
+### POST /api/system/api-keys
+- **Description:** Create a new API key.
+- **Request Body:**
+  ```json
+  {
+    "name": "New App"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "success": true,
+    "apiKey": "..."
+  }
+  ```
+
+### DELETE /api/system/api-keys/{id}
+- **Description:** Delete an API key.
+- **Response:**
+  ```json
+  {
+    "success": true
+  }
+  ```

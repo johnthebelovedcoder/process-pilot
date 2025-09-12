@@ -368,7 +368,7 @@ export default function RealTimeMonitoringPage() {
 
       {/* System Health Status */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div className="bg-card p-6 rounded-lg border border-border">
+        <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Cpu className={getStatusColor(systemMetrics.processEngine.status)} size={24} />
@@ -379,23 +379,42 @@ export default function RealTimeMonitoringPage() {
             </div>
             {getStatusIcon(systemMetrics.processEngine.status)}
           </div>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
               <span>Response Time:</span>
               <span className="font-medium">{systemMetrics.processEngine.responseTime}ms</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Throughput:</span>
               <span className="font-medium">{systemMetrics.processEngine.throughput}/hr</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Error Rate:</span>
               <span className="font-medium">{systemMetrics.processEngine.errorRate}%</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span>Active Processes:</span>
+              <span className="font-medium">{systemMetrics.processEngine.activeProcesses}</span>
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-border">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">CPU Usage</span>
+              <span className="font-medium">{systemMetrics.processEngine.cpu}%</span>
+            </div>
+            <div className="w-full bg-secondary rounded-full h-2 mt-1">
+              <div
+                className={`h-2 rounded-full ${
+                  systemMetrics.processEngine.cpu > 80 ? 'bg-red-500' :
+                  systemMetrics.processEngine.cpu > 60 ? 'bg-yellow-500' : 'bg-green-500'
+                }`}
+                style={{ width: `${systemMetrics.processEngine.cpu}%` }}
+              />
             </div>
           </div>
         </div>
 
-        <div className="bg-card p-6 rounded-lg border border-border">
+        <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Database className={getStatusColor(systemMetrics.database.status)} size={24} />
@@ -406,23 +425,33 @@ export default function RealTimeMonitoringPage() {
             </div>
             {getStatusIcon(systemMetrics.database.status)}
           </div>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
               <span>Connections:</span>
               <span className="font-medium">{systemMetrics.database.connections}/{systemMetrics.database.maxConnections}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Query Time:</span>
               <span className="font-medium">{systemMetrics.database.queryTime}ms</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Size:</span>
               <span className="font-medium">{systemMetrics.database.size}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span>Backup Status:</span>
+              <span className="font-medium text-green-600">{systemMetrics.database.backupStatus}</span>
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-border">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Growth Rate</span>
+              <span className="font-medium">{systemMetrics.database.growth}</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-card p-6 rounded-lg border border-border">
+        <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Globe className={getStatusColor(systemMetrics.api.status)} size={24} />
@@ -433,23 +462,33 @@ export default function RealTimeMonitoringPage() {
             </div>
             {getStatusIcon(systemMetrics.api.status)}
           </div>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
               <span>Success Rate:</span>
               <span className="font-medium">{systemMetrics.api.successRate}%</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Avg Latency:</span>
               <span className="font-medium">{systemMetrics.api.avgLatency}ms</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Active Connections:</span>
               <span className="font-medium">{systemMetrics.api.activeConnections}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span>Rate Limit Hits:</span>
+              <span className="font-medium">{systemMetrics.api.rateLimitHits}</span>
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-border">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">P95 Latency</span>
+              <span className="font-medium">{systemMetrics.api.p95Latency}ms</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-card p-6 rounded-lg border border-border">
+        <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Network className={getStatusColor(systemMetrics.integrations.status)} size={24} />
@@ -460,18 +499,28 @@ export default function RealTimeMonitoringPage() {
             </div>
             {getStatusIcon(systemMetrics.integrations.status)}
           </div>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
               <span>Active:</span>
               <span className="font-medium">{systemMetrics.integrations.activeConnections}/{systemMetrics.integrations.totalIntegrations}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Sync Status:</span>
               <span className="font-medium text-green-600">Current</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between text-sm">
               <span>Webhook Success:</span>
               <span className="font-medium">{systemMetrics.integrations.webhookDeliveries}%</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span>Sync Errors:</span>
+              <span className="font-medium">{systemMetrics.integrations.syncErrors}</span>
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-border">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Bandwidth</span>
+              <span className="font-medium">{systemMetrics.integrations.bandwidth}</span>
             </div>
           </div>
         </div>
@@ -480,27 +529,33 @@ export default function RealTimeMonitoringPage() {
       {/* Active Alerts */}
       {activeAlerts.filter(alert => alert.status === 'active').length > 0 && (
         <div className="bg-card p-6 rounded-lg border border-red-200 dark:border-red-800 mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <Bell className="text-red-600" size={20} />
-            <h3 className="text-lg font-semibold">Active Alerts</h3>
-            <span className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded dark:bg-red-900/30 dark:text-red-400">
-              {activeAlerts.filter(alert => alert.status === 'active').length} active
-            </span>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <Bell className="text-red-600" size={20} />
+              <h3 className="text-lg font-semibold">Active Alerts</h3>
+              <span className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded dark:bg-red-900/30 dark:text-red-400">
+                {activeAlerts.filter(alert => alert.status === 'active').length} active
+              </span>
+            </div>
+            <button className="text-sm text-primary hover:underline">View All Alerts</button>
           </div>
           
           <div className="space-y-3">
             {activeAlerts.filter(alert => alert.status === 'active').map((alert) => (
-              <div key={alert.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
+              <div key={alert.id} className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-accent/50 transition-colors">
                 <div className="flex items-center gap-3 flex-1">
                   <div className={`w-2 h-2 rounded-full ${
                     alert.severity === 'critical' ? 'bg-red-500 animate-pulse' :
                     alert.severity === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
                   }`} />
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <p className="font-medium">{alert.title}</p>
                       <span className={`px-2 py-1 text-xs rounded ${getSeverityColor(alert.severity)}`}>
                         {alert.severity}
+                      </span>
+                      <span className="px-2 py-1 text-xs bg-muted text-foreground rounded">
+                        {alert.component}
                       </span>
                     </div>
                     <p className="text-sm text-muted-foreground">{alert.description}</p>
@@ -519,7 +574,7 @@ export default function RealTimeMonitoringPage() {
                     className="flex items-center gap-1 px-3 py-1 border border-input rounded-md hover:bg-accent text-sm"
                   >
                     <Eye size={14} />
-                    Details
+                    <span>Details</span>
                   </button>
                 </div>
               </div>
@@ -615,11 +670,23 @@ export default function RealTimeMonitoringPage() {
       {/* Process Health Tab */}
       {activeTab === 'process-health' && (
         <div className="space-y-6">
-          <div className="bg-card rounded-lg border border-border overflow-hidden">
-            <div className="p-4 border-b border-border">
-              <h3 className="text-lg font-semibold">Process Health Status</h3>
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold">Process Health Status</h3>
+            <div className="flex items-center gap-2">
+              <select className="px-3 py-2 bg-background border border-input rounded-md text-sm">
+                <option>All Processes</option>
+                <option>Healthy Only</option>
+                <option>Warning Only</option>
+                <option>Critical Only</option>
+              </select>
+              <button className="flex items-center gap-1 px-3 py-2 border border-input rounded-md hover:bg-accent text-sm">
+                <Download size={14} />
+                <span>Export</span>
+              </button>
             </div>
-            
+          </div>
+          
+          <div className="bg-card rounded-lg border border-border overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -681,7 +748,7 @@ export default function RealTimeMonitoringPage() {
                       <td className="p-4">
                         <button className="flex items-center gap-1 px-2 py-1 border border-input rounded text-xs hover:bg-accent">
                           <Settings size={12} />
-                          Configure
+                          <span>Configure</span>
                         </button>
                       </td>
                     </tr>
@@ -696,18 +763,26 @@ export default function RealTimeMonitoringPage() {
       {/* SLA Monitoring Tab */}
       {activeTab === 'sla-monitoring' && (
         <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold">SLA Performance Monitoring</h3>
+            <button className="flex items-center gap-2 px-4 py-2 border border-input rounded-md hover:bg-accent">
+              <Download size={16} />
+              <span>Export Report</span>
+            </button>
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {slaMetrics.map((sla, index) => (
-              <div key={index} className="bg-card p-6 rounded-lg border border-border">
+              <div key={index} className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between mb-4">
                   <h4 className="font-semibold">{sla.process}</h4>
                   {getTrendIcon(sla.trend)}
                 </div>
                 
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <div>
                     <div className="flex justify-between text-sm mb-1">
-                      <span>Compliance</span>
+                      <span className="text-muted-foreground">Compliance</span>
                       <span className="font-medium">{sla.compliance}%</span>
                     </div>
                     <div className="w-full bg-secondary rounded-full h-2">
@@ -721,21 +796,33 @@ export default function RealTimeMonitoringPage() {
                     </div>
                   </div>
                   
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Target:</span>
-                    <span className="font-medium">{sla.target}</span>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <p className="text-muted-foreground">Target</p>
+                      <p className="font-medium">{sla.target}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground">Current</p>
+                      <p className="font-medium">{sla.current}</p>
+                    </div>
                   </div>
                   
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Current:</span>
-                    <span className="font-medium">{sla.current}</span>
-                  </div>
-                  
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Violations:</span>
-                    <span className={`font-medium ${sla.violations > 5 ? 'text-red-600' : 'text-green-600'}`}>
-                      {sla.violations}
-                    </span>
+                    <div>
+                      <p className="text-muted-foreground">Violations</p>
+                      <p className={`font-medium ${sla.violations > 5 ? 'text-red-600' : 'text-green-600'}`}>
+                        {sla.violations}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground">Status</p>
+                      <p className={`font-medium ${
+                        sla.compliance >= 95 ? 'text-green-600' :
+                        sla.compliance >= 90 ? 'text-yellow-600' : 'text-red-600'
+                      }`}>
+                        {sla.compliance >= 95 ? 'Excellent' : sla.compliance >= 90 ? 'Good' : 'Needs Attention'}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -743,7 +830,16 @@ export default function RealTimeMonitoringPage() {
           </div>
 
           <div className="bg-card p-6 rounded-lg border border-border">
-            <h3 className="text-lg font-semibold mb-4">SLA Performance Trends</h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold">SLA Performance Trends</h3>
+              <div className="flex items-center gap-2">
+                <select className="px-3 py-2 bg-background border border-input rounded-md text-sm">
+                  <option>Last 24 Hours</option>
+                  <option>Last 7 Days</option>
+                  <option>Last 30 Days</option>
+                </select>
+              </div>
+            </div>
             <div className="h-64 flex items-center justify-center bg-muted rounded">
               <p className="text-muted-foreground">SLA compliance trends chart would be displayed here</p>
             </div>
@@ -754,8 +850,23 @@ export default function RealTimeMonitoringPage() {
       {/* User Activity Tab */}
       {activeTab === 'user-activity' && (
         <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold">User Activity Metrics</h3>
+            <div className="flex items-center gap-2">
+              <select className="px-3 py-2 bg-background border border-input rounded-md text-sm">
+                <option>Last 24 Hours</option>
+                <option>Last 7 Days</option>
+                <option>Last 30 Days</option>
+              </select>
+              <button className="flex items-center gap-2 px-4 py-2 border border-input rounded-md hover:bg-accent">
+                <Download size={16} />
+                <span>Export Data</span>
+              </button>
+            </div>
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-card p-6 rounded-lg border border-border">
+            <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <Users className="text-blue-600" size={24} />
                 <div>
@@ -765,7 +876,7 @@ export default function RealTimeMonitoringPage() {
               </div>
             </div>
 
-            <div className="bg-card p-6 rounded-lg border border-border">
+            <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <TrendingUp className="text-green-600" size={24} />
                 <div>
@@ -775,7 +886,7 @@ export default function RealTimeMonitoringPage() {
               </div>
             </div>
 
-            <div className="bg-card p-6 rounded-lg border border-border">
+            <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <Clock className="text-purple-600" size={24} />
                 <div>
@@ -785,7 +896,7 @@ export default function RealTimeMonitoringPage() {
               </div>
             </div>
 
-            <div className="bg-card p-6 rounded-lg border border-border">
+            <div className="bg-card p-6 rounded-lg border border-border hover:shadow-md transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <Activity className="text-orange-600" size={24} />
                 <div>
@@ -798,19 +909,22 @@ export default function RealTimeMonitoringPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-card p-6 rounded-lg border border-border">
-              <h3 className="text-lg font-semibold mb-4">Most Active Processes</h3>
-              <div className="space-y-3">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold">Most Active Processes</h3>
+                <button className="text-sm text-primary hover:underline">View All</button>
+              </div>
+              <div className="space-y-4">
                 {userActivityMetrics.topProcesses.map((process, index) => (
                   <div key={index} className="flex items-center justify-between">
-                    <span className="text-sm">{process.name}</span>
+                    <span className="text-sm font-medium">{process.name}</span>
                     <div className="flex items-center gap-2">
-                      <div className="w-20 bg-secondary rounded-full h-2">
+                      <div className="w-24 bg-secondary rounded-full h-2">
                         <div
                           className="bg-primary h-2 rounded-full"
                           style={{ width: `${(process.users / userActivityMetrics.activeUsers) * 100}%` }}
                         />
                       </div>
-                      <span className="text-sm font-medium">{process.users}</span>
+                      <span className="text-sm font-medium w-8 text-right">{process.users}</span>
                     </div>
                   </div>
                 ))}
@@ -818,19 +932,22 @@ export default function RealTimeMonitoringPage() {
             </div>
 
             <div className="bg-card p-6 rounded-lg border border-border">
-              <h3 className="text-lg font-semibold mb-4">Geographic Distribution</h3>
-              <div className="space-y-3">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold">Geographic Distribution</h3>
+                <button className="text-sm text-primary hover:underline">View Map</button>
+              </div>
+              <div className="space-y-4">
                 {userActivityMetrics.geographicDistribution.map((region, index) => (
                   <div key={index} className="flex items-center justify-between">
-                    <span className="text-sm">{region.region}</span>
+                    <span className="text-sm font-medium">{region.region}</span>
                     <div className="flex items-center gap-2">
-                      <div className="w-20 bg-secondary rounded-full h-2">
+                      <div className="w-24 bg-secondary rounded-full h-2">
                         <div
                           className="bg-primary h-2 rounded-full"
                           style={{ width: `${region.percentage}%` }}
                         />
                       </div>
-                      <span className="text-sm font-medium">{region.users}</span>
+                      <span className="text-sm font-medium w-8 text-right">{region.users}</span>
                     </div>
                   </div>
                 ))}

@@ -1,0 +1,55 @@
+Core Operational & Process Docs
+
+Standard Operating Procedures (SOPs) – step-by-step guides for recurring tasks.
+
+Work Instructions – detailed task-level instructions for employees.
+
+Process Maps & Flowcharts – visual representation of workflows.
+
+Governance & Compliance
+
+Policy Documents – company rules, guidelines, and standards.
+
+Compliance Manuals – regulatory requirements, legal obligations.
+
+Risk & Control Documentation – risk registers, internal controls.
+
+Audit Reports – findings, corrective actions, and compliance checks.
+
+Strategic & Planning
+
+Business Plans – vision, strategy, and objectives.
+
+Operational Plans – quarterly or annual execution plans.
+
+Project Charters & Plans – project scope, goals, responsibilities.
+
+Change Management Plans – strategies for organizational change.
+
+People & Culture
+
+Employee Handbooks – onboarding, culture, HR policies.
+
+Training Manuals – guides for skill development.
+
+Job Aids / Cheat Sheets – quick reference materials.
+
+Performance Review Templates – evaluation frameworks.
+
+Knowledge & Technical
+
+Knowledge Base Articles – FAQs, troubleshooting guides.
+
+Technical Documentation – system architecture, API docs.
+
+User Manuals / Guides – product or tool usage instructions.
+
+Playbooks – repeatable response/action guides (e.g., incident response).
+
+Legal & Contracts
+
+Contracts & Agreements – vendor, client, partnership docs.
+
+NDAs & MoUs – confidentiality and collaboration docs.
+
+Licensing & Certification Docs – proof of compliance or capability.

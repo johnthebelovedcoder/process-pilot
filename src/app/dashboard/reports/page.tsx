@@ -164,7 +164,7 @@ export default function ReportsPage() {
 
       {/* Report Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-card border border-border p-6 rounded-lg">
+        <div className="bg-card border border-border p-6 rounded-lg hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="bg-muted p-3 rounded-lg">
               <FileText className="h-6 w-6 text-foreground" />
@@ -174,9 +174,13 @@ export default function ReportsPage() {
               <p className="text-2xl font-bold text-foreground">{reportMetrics.totalReports}</p>
             </div>
           </div>
+          <div className="flex items-center text-green-600">
+            <TrendingUp className="h-4 w-4 mr-1" />
+            <span className="text-sm">+8% vs last month</span>
+          </div>
         </div>
 
-        <div className="bg-card border border-border p-6 rounded-lg">
+        <div className="bg-card border border-border p-6 rounded-lg hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="bg-muted p-3 rounded-lg">
               <TrendingUp className="h-6 w-6 text-foreground" />
@@ -192,7 +196,7 @@ export default function ReportsPage() {
           </div>
         </div>
 
-        <div className="bg-card border border-border p-6 rounded-lg">
+        <div className="bg-card border border-border p-6 rounded-lg hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="bg-muted p-3 rounded-lg">
               <Download className="h-6 w-6 text-foreground" />
@@ -202,9 +206,13 @@ export default function ReportsPage() {
               <p className="text-2xl font-bold text-foreground">{reportMetrics.totalDownloads.toLocaleString()}</p>
             </div>
           </div>
+          <div className="flex items-center text-green-600">
+            <TrendingUp className="h-4 w-4 mr-1" />
+            <span className="text-sm">+22% vs last month</span>
+          </div>
         </div>
 
-        <div className="bg-card border border-border p-6 rounded-lg">
+        <div className="bg-card border border-border p-6 rounded-lg hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="bg-muted p-3 rounded-lg">
               <BarChart3 className="h-6 w-6 text-foreground" />
@@ -213,6 +221,9 @@ export default function ReportsPage() {
               <p className="text-muted-foreground">Avg Report Size</p>
               <p className="text-2xl font-bold text-foreground">{reportMetrics.avgSize}</p>
             </div>
+          </div>
+          <div className="flex items-center text-muted-foreground">
+            <span className="text-sm">Stable</span>
           </div>
         </div>
       </div>
@@ -252,10 +263,10 @@ export default function ReportsPage() {
           <div className="p-6">
             <div className="space-y-4">
               {filteredTemplates.map((template) => (
-                <div key={template.id} className="p-4 border border-border rounded-lg hover:bg-accent/50 transition-colors">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-2 mb-2">
+                <div key={template.id} className="p-5 border border-border rounded-lg hover:bg-accent/50 transition-all hover:shadow-md">
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
                         <h3 className="font-semibold text-foreground">{template.name}</h3>
                         <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeColor(template.type)}`}>
                           {template.type}
@@ -263,24 +274,24 @@ export default function ReportsPage() {
                       </div>
                       <p className="text-sm text-muted-foreground mb-3">{template.description}</p>
                       
-                      <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                        <div className="flex items-center space-x-1">
+                      <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-1">
                           <Clock className="h-4 w-4" />
                           <span>{template.frequency}</span>
                         </div>
-                        <div className="flex items-center space-x-1">
+                        <div className="flex items-center gap-1">
                           <FileText className="h-4 w-4" />
                           <span>{template.pages} pages</span>
                         </div>
-                        <div className="flex items-center space-x-1">
+                        <div className="flex items-center gap-1">
                           <Download className="h-4 w-4" />
                           <span>{template.size}</span>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="flex items-center space-x-2 ml-4">
-                      <button className="bg-primary hover:bg-primary/80 text-primary-foreground px-4 py-2 rounded-lg flex items-center space-x-2">
+                    <div className="flex items-center gap-2">
+                      <button className="bg-primary hover:bg-primary/80 text-primary-foreground px-4 py-2 rounded-lg flex items-center gap-2 text-sm">
                         <FileText className="h-4 w-4" />
                         <span>Generate</span>
                       </button>
@@ -290,8 +301,18 @@ export default function ReportsPage() {
                     </div>
                   </div>
                   
-                  <div className="text-xs text-muted-foreground">
-                    Last generated: {new Date(template.lastGenerated).toLocaleDateString()}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                    <span>Last generated: {new Date(template.lastGenerated).toLocaleDateString()}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="flex items-center gap-1">
+                        <TrendingUp className="h-3 w-3" />
+                        <span>+12% this month</span>
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Users className="h-3 w-3" />
+                        <span>24 users</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -306,7 +327,7 @@ export default function ReportsPage() {
               <h3 className="text-lg font-semibold text-foreground">Quick Generate</h3>
             </div>
             
-            <div className="p-6 space-y-4">
+            <div className="p-6 space-y-5">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">Report Template</label>
                 <select 
@@ -337,28 +358,37 @@ export default function ReportsPage() {
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Export Format</label>
-                <div className="space-y-2">
-                  <label className="flex items-center">
-                    <input type="radio" name="format" value="pdf" className="mr-2" defaultChecked />
-                    <span className="text-sm">PDF Report</span>
+                <label className="block text-sm font-medium text-foreground mb-3">Export Format</label>
+                <div className="space-y-3">
+                  <label className="flex items-center p-3 border border-input rounded-lg hover:bg-accent cursor-pointer">
+                    <input type="radio" name="format" value="pdf" className="mr-3" defaultChecked />
+                    <div>
+                      <span className="font-medium text-foreground">PDF Report</span>
+                      <p className="text-sm text-muted-foreground">Best for sharing and printing</p>
+                    </div>
                   </label>
-                  <label className="flex items-center">
-                    <input type="radio" name="format" value="excel" className="mr-2" />
-                    <span className="text-sm">Excel Spreadsheet</span>
+                  <label className="flex items-center p-3 border border-input rounded-lg hover:bg-accent cursor-pointer">
+                    <input type="radio" name="format" value="excel" className="mr-3" />
+                    <div>
+                      <span className="font-medium text-foreground">Excel Spreadsheet</span>
+                      <p className="text-sm text-muted-foreground">For detailed analysis and calculations</p>
+                    </div>
                   </label>
-                  <label className="flex items-center">
-                    <input type="radio" name="format" value="csv" className="mr-2" />
-                    <span className="text-sm">CSV Data</span>
+                  <label className="flex items-center p-3 border border-input rounded-lg hover:bg-accent cursor-pointer">
+                    <input type="radio" name="format" value="csv" className="mr-3" />
+                    <div>
+                      <span className="font-medium text-foreground">CSV Data</span>
+                      <p className="text-sm text-muted-foreground">Raw data for importing into other systems</p>
+                    </div>
                   </label>
                 </div>
               </div>
               
               <button 
                 disabled={!selectedTemplate}
-                className="w-full bg-primary hover:bg-primary/80 text-primary-foreground px-4 py-2 rounded-lg flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-primary hover:bg-primary/80 text-primary-foreground px-4 py-3 rounded-lg flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-5 w-5" />
                 <span>Generate Report</span>
               </button>
             </div>
@@ -370,22 +400,29 @@ export default function ReportsPage() {
             </div>
             
             <div className="p-6 space-y-3">
-              <button className="w-full flex items-center justify-center space-x-2 p-3 border border-input rounded-lg hover:bg-accent transition-colors">
-                <FileText className="h-4 w-4" />
-                <span>PDF Report</span>
+              <button className="w-full flex items-center justify-center space-x-3 p-4 border border-input rounded-lg hover:bg-accent transition-colors">
+                <FileText className="h-5 w-5" />
+                <span className="font-medium">PDF Report</span>
               </button>
-              <button className="w-full flex items-center justify-center space-x-2 p-3 border border-input rounded-lg hover:bg-accent transition-colors">
-                <BarChart3 className="h-4 w-4" />
-                <span>Excel Spreadsheet</span>
+              <button className="w-full flex items-center justify-center space-x-3 p-4 border border-input rounded-lg hover:bg-accent transition-colors">
+                <BarChart3 className="h-5 w-5" />
+                <span className="font-medium">Excel Spreadsheet</span>
               </button>
-              <button className="w-full flex items-center justify-center space-x-2 p-3 border border-input rounded-lg hover:bg-accent transition-colors">
-                <Download className="h-4 w-4" />
-                <span>CSV Data</span>
+              <button className="w-full flex items-center justify-center space-x-3 p-4 border border-input rounded-lg hover:bg-accent transition-colors">
+                <Download className="h-5 w-5" />
+                <span className="font-medium">CSV Data</span>
               </button>
-              <button className="w-full flex items-center justify-center space-x-2 p-3 border border-input rounded-lg hover:bg-accent transition-colors">
-                <Share2 className="h-4 w-4" />
-                <span>Email Report</span>
+              <button className="w-full flex items-center justify-center space-x-3 p-4 border border-input rounded-lg hover:bg-accent transition-colors">
+                <Share2 className="h-5 w-5" />
+                <span className="font-medium">Email Report</span>
               </button>
+            </div>
+            
+            <div className="p-6 border-t border-border">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-muted-foreground">Schedule Reports</span>
+                <button className="text-sm text-primary hover:underline">Set Up</button>
+              </div>
             </div>
           </div>
         </div>
@@ -418,7 +455,7 @@ export default function ReportsPage() {
               </thead>
               <tbody className="bg-card divide-y divide-border">
                 {recentReports.map((report) => (
-                  <tr key={report.id} className="hover:bg-accent/50">
+                  <tr key={report.id} className="hover:bg-accent/50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div>
                         <div className="font-medium text-foreground">{report.name}</div>
@@ -444,13 +481,13 @@ export default function ReportsPage() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                       <div className="flex items-center space-x-2">
-                        <button className="p-1 hover:bg-accent rounded">
+                        <button className="p-1.5 hover:bg-accent rounded transition-colors" title="View">
                           <Eye className="h-4 w-4" />
                         </button>
-                        <button className="p-1 hover:bg-accent rounded">
+                        <button className="p-1.5 hover:bg-accent rounded transition-colors" title="Download">
                           <Download className="h-4 w-4" />
                         </button>
-                        <button className="p-1 hover:bg-accent rounded">
+                        <button className="p-1.5 hover:bg-accent rounded transition-colors" title="Share">
                           <Share2 className="h-4 w-4" />
                         </button>
                       </div>
@@ -459,6 +496,29 @@ export default function ReportsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          
+          <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
+            <div className="text-sm text-muted-foreground">
+              Showing {recentReports.length} of {reportMetrics.totalReports} reports
+            </div>
+            <div className="flex items-center gap-2">
+              <button className="px-3 py-1.5 text-sm border border-input rounded hover:bg-accent transition-colors">
+                Previous
+              </button>
+              <button className="px-3 py-1.5 text-sm bg-primary text-primary-foreground rounded hover:bg-primary/90 transition-colors">
+                1
+              </button>
+              <button className="px-3 py-1.5 text-sm border border-input rounded hover:bg-accent transition-colors">
+                2
+              </button>
+              <button className="px-3 py-1.5 text-sm border border-input rounded hover:bg-accent transition-colors">
+                3
+              </button>
+              <button className="px-3 py-1.5 text-sm border border-input rounded hover:bg-accent transition-colors">
+                Next
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,3 @@
-'use client'
-
 import { useState, useEffect } from 'react'
 import { Globe, Check } from 'lucide-react'
 import { Language, translationService } from '@/lib/translations'

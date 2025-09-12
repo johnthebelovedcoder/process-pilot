@@ -1,23 +1,29 @@
-'use client'
-
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useNavigate } from 'react-router-dom'
 import { LogIn } from 'lucide-react'
+import { useAuth } from '@/contexts/AuthContext'
 
 export default function LoginPage() {
-  const router = useRouter()
+  const navigate = useNavigate()
+  const { login } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    setError('')
 
-    // Simulate login - in a real app, this would call your API
-    setTimeout(() => {
-      router.push('/dashboard')
-    }, 1000)
+    try {
+      await login(email, password)
+      // Redirect to dashboard after successful login
+      navigate('/dashboard')
+    } catch (err) {
+      setError('Invalid credentials. Please try again.')
+      setLoading(false)
+    }
   }
 
   return (
@@ -28,6 +34,12 @@ export default function LoginPage() {
             <h1 className="text-2xl font-bold mb-2">Welcome Back</h1>
             <p className="text-muted-foreground">Sign in to your account</p>
           </div>
+
+          {error && (
+            <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-md text-sm">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
